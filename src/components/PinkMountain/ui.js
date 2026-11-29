@@ -11,6 +11,7 @@ export const LINE = '#f0e3e9';
 
 const PageBackground = createGlobalStyle`
   body { background: #fff; margin: 0; }
+  html[lang='ko'] body { word-break: keep-all; }
 `;
 
 const Shell = styled.main`
@@ -116,3 +117,165 @@ export const InfoList = styled.dl`
     dd { margin-bottom: 10px; }
   }
 `;
+
+/* ─── Language switch ───────────────────────────────────────── */
+
+export const LANGUAGES = [
+  ['EN', 'English'],
+  ['DE', 'Deutsch'],
+  ['PT', 'Português'],
+  ['KO', '한국어'],
+  ['JA', '日本語'],
+];
+const HTML_LANG = { EN: 'en', DE: 'de', PT: 'pt', KO: 'ko', JA: 'ja' };
+const LANG_KEY = 'pmg-lang';
+
+// Remembers the chosen language across the Pink Mountain pages.
+export function useLanguage() {
+  const [lang, setLang] = React.useState(() => {
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved && HTML_LANG[saved]) return saved;
+    } catch (_) { /* storage unavailable */ }
+    return 'EN';
+  });
+
+  React.useEffect(() => {
+    try { localStorage.setItem(LANG_KEY, lang); } catch (_) { /* ignore */ }
+    const prev = document.documentElement.lang;
+    document.documentElement.lang = HTML_LANG[lang];
+    return () => { document.documentElement.lang = prev; };
+  }, [lang]);
+
+  return [lang, setLang];
+}
+
+export const NavRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 56px;
+
+  nav { margin-bottom: 0; padding-top: 7px; }
+`;
+
+const SwitchWrap = styled.div`
+  position: relative;
+  flex-shrink: 0;
+`;
+
+const SwitchButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid ${LINE};
+  border-radius: 999px;
+  background: #fff;
+  color: ${INK};
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+
+  svg { color: ${PINK}; }
+  .caret { font-size: 9px; color: ${MUTED}; }
+  &:hover, &[aria-expanded='true'] { border-color: ${PINK}; }
+`;
+
+const Menu = styled.ul`
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 50;
+  min-width: 160px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid ${LINE};
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(229, 70, 138, 0.12);
+
+  button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: ${INK};
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+  }
+  button:hover { background: ${PINK_SOFT}; }
+  button[aria-checked='true'] { color: ${PINK}; font-weight: 700; }
+`;
+
+const Globe = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <path d="M2 12h20" />
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+  </svg>
+);
+
+export function LanguageSwitch({ lang, onChange }) {
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef(null);
+
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const close = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('touchstart', close);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('touchstart', close);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const current = LANGUAGES.find(([code]) => code === lang);
+
+  return (
+    <SwitchWrap ref={ref}>
+      <SwitchButton
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="Change language"
+        onClick={() => setOpen((o) => !o)}
+      >
+        <Globe />
+        {current ? current[1] : lang}
+        <span className="caret">▼</span>
+      </SwitchButton>
+      {open && (
+        <Menu role="menu">
+          {LANGUAGES.map(([code, name]) => (
+            <li key={code}>
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked={code === lang}
+                onClick={() => { onChange(code); setOpen(false); }}
+              >
+                {name}
+                {code === lang && <span aria-hidden="true">✓</span>}
+              </button>
+            </li>
+          ))}
+        </Menu>
+      )}
+    </SwitchWrap>
+  );
+}
