@@ -33,7 +33,7 @@ const HumbiverseSellSheet = () => (
     <Section>
       <SectionTitle>Key Information</SectionTitle>
       <InfoList>
-        <dt>Players</dt><dd>3 to 10</dd>
+        <dt>Players</dt><dd>2 to 6</dd>
         <dt>Playtime</dt><dd>20 minutes</dd>
         <dt>Genre</dt><dd>Party, creative writing, clue-guessing</dd>
       </InfoList>
