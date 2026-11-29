@@ -13,7 +13,7 @@ const body = '#3a3631';
 const muted = '#8a837a';
 const accent = '#8a6a2e';
 const rule = '#ddd6cb';
-const paper = '#faf8f4';
+const paper = '#ffffff';
 
 /* ─── Page shell ─────────────────────────────────────────── */
 
@@ -246,7 +246,7 @@ export const ContactEmail = styled.a`
 export const ScriptBox = styled.section`
   margin-top: 2.6rem;
   padding: 1.6rem;
-  background: #f2eee6;
+  background: #f6f6f5;
   border-radius: 4px;
 
   @media (max-width: 640px) {

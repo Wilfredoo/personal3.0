@@ -56,10 +56,10 @@ export default function HealingIsForgetting() {
   const [error, setError] = useState('');
   const [isDownloading, setIsDownloading] = useState(false);
 
-  // Light paper background and fonts for this page
+  // White background and fonts for this page
   useEffect(() => {
     const prev = document.body.style.backgroundColor;
-    document.body.style.backgroundColor = '#faf8f4';
+    document.body.style.backgroundColor = '#ffffff';
 
     if (!document.querySelector(`link[href="${FONTS_URL}"]`)) {
       const link = document.createElement('link');
