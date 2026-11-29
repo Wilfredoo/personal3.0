@@ -1,101 +1,138 @@
 import React from 'react';
+import styled from 'styled-components';
+import { Page, TopNav, Title, Subtitle, PINK, MUTED, LINE, INK } from './PinkMountain/ui';
 
 const games = [
-  { href: 'https://www.ayakucho.com', title: 'Ayakucho', accent: '#e53e3e', external: true },
-  { href: '/treecloudmountainsea', title: 'Tree Cloud Mountain Sea', accent: '#38bdf8' },
-  { href: '/humbiverse', title: 'The Humbiverse', accent: '#a78bfa' },
+  {
+    href: 'https://www.ayakucho.com',
+    title: 'Ayakucho',
+    years: '2023 – now',
+    status: 'Funded on Kickstarter · First print run coming soon',
+    external: true,
+  },
+  {
+    href: '/treecloudmountainsea',
+    title: 'Tree Cloud Mountain Sea',
+    years: '2026 – now',
+    status: 'In active playtesting',
+  },
+  {
+    href: '/humbiverse',
+    title: 'The Humbiverse',
+    years: '2026 – now',
+    status: 'Creating the component art · Playtesting',
+  },
+  {
+    href: 'https://boardgamegeek.com/boardgame/342455/bamberg',
+    title: 'Bamberg',
+    years: '2022',
+    status: 'Published · License sold',
+    external: true,
+  },
 ];
+
+const Intro = styled(Subtitle)`
+  a {
+    color: ${PINK};
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    white-space: nowrap;
+  }
+`;
+
+const List = styled.div`
+  margin-top: 56px;
+  border-top: 1px solid ${LINE};
+`;
+
+const Game = styled.a`
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 0;
+  border-bottom: 1px solid ${LINE};
+  color: inherit;
+  text-decoration: none;
+
+  &:hover h2, &:hover .arrow { color: ${PINK}; }
+  &:hover .arrow { transform: translateX(5px); }
+`;
+
+const GameText = styled.div`
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: ${INK};
+    transition: color 0.2s;
+  }
+`;
+
+const Meta = styled.p`
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: ${MUTED};
+
+  .years {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fdeef4;
+    color: ${PINK};
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+`;
+
+const Arrow = styled.span`
+  font-size: 1.3rem;
+  color: #ccc;
+  flex-shrink: 0;
+  transition: transform 0.25s, color 0.2s;
+`;
 
 function BoardGames() {
   return (
-    <main style={styles.page}>
-      <style>{`
-        body { background: #fff; margin: 0; }
+    <Page>
+      <TopNav>
+        <a href="/">← Home</a>
+      </TopNav>
 
-        .back-link {
-          display: inline-block;
-          margin-bottom: 56px;
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 1.5px;
-          text-transform: uppercase;
-          color: #bbb;
-          text-decoration: none;
-          transition: color 0.2s;
-        }
-        .back-link:hover { color: #111; }
+      <Title>Board Games</Title>
+      <Intro>
+        I’m the game designer behind Pink Mountain Games, where I develop and publish my games.{' '}
+        <a href="https://www.instagram.com/pinkmountaingame/" target="_blank" rel="noreferrer noopener">
+          Follow on Instagram ↗
+        </a>
+      </Intro>
 
-        .game-card {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 32px 0;
-          border-top: 1px solid #eee;
-          text-decoration: none;
-          color: inherit;
-          cursor: pointer;
-        }
-        .game-card:last-child { border-bottom: 1px solid #eee; }
-
-        .game-title {
-          font-size: clamp(1.6rem, 4vw, 2.4rem);
-          font-weight: 800;
-          letter-spacing: -1px;
-          margin: 0;
-          color: #111;
-          transition: color 0.2s;
-        }
-        .game-card:hover .game-title { color: var(--accent); }
-
-        .game-arrow {
-          font-size: 1.3rem;
-          color: #ddd;
-          flex-shrink: 0;
-          transition: transform 0.25s, color 0.2s;
-        }
-        .game-card:hover .game-arrow {
-          transform: translateX(6px);
-          color: var(--accent);
-        }
-      `}</style>
-
-      <a href="/" className="back-link">← Home</a>
-
-      <h1 style={styles.heading}>Board Games</h1>
-
-      <div style={{ marginTop: 48 }}>
-        {games.map(game => (
-          <a
+      <List>
+        {games.map((game) => (
+          <Game
             key={game.href}
             href={game.href}
-            className="game-card"
-            style={{ '--accent': game.accent }}
             {...(game.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
           >
-            <span className="game-title">{game.title}</span>
-            <span className="game-arrow">→</span>
-          </a>
+            <GameText>
+              <h2>{game.title}</h2>
+              <Meta>
+                <span className="years">{game.years}</span>
+                {game.status}
+              </Meta>
+            </GameText>
+            <Arrow className="arrow">{game.external ? '↗' : '→'}</Arrow>
+          </Game>
         ))}
-      </div>
-    </main>
+      </List>
+    </Page>
   );
 }
-
-const styles = {
-  page: {
-    maxWidth: '780px',
-    margin: '0 auto',
-    padding: '60px 24px 100px',
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-  },
-  heading: {
-    fontSize: 'clamp(0.65rem, 1.5vw, 0.75rem)',
-    fontWeight: 700,
-    letterSpacing: '3px',
-    textTransform: 'uppercase',
-    color: '#bbb',
-    margin: 0,
-  },
-};
 
 export default BoardGames;

@@ -52,6 +52,7 @@ const routes = [
     { path: "/the-exploration-map", component: <TheExplorationMap /> },
     { path: "/board-games", component: <BoardGames /> },
     { path: "/boardgames", component: <BoardGames /> },
+    { path: "/pinkmountaingames", component: <BoardGames /> },
     { path: "/dogs", component: <Dogs /> },
     { path: "/petsitting", component: <PetSitterChecklist /> },
 
