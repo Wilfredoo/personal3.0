@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import {
-  Page, TopNav, NavRow, Title, Subtitle, LanguageSwitch, useLanguage, PINK, MUTED, LINE, INK,
+  Page, TopNav, NavRow, Title, Subtitle, LanguageSwitch, useLanguage, withLang, PINK, MUTED, LINE, INK,
 } from './PinkMountain/ui';
 
 const texts = {
@@ -182,7 +182,7 @@ function BoardGames() {
         {games.map((game) => (
           <Game
             key={game.href}
-            href={game.href}
+            href={withLang(game.href, lang)}
             {...(game.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
           >
             <GameText>

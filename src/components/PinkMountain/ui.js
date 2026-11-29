@@ -130,9 +130,14 @@ export const LANGUAGES = [
 const HTML_LANG = { EN: 'en', DE: 'de', PT: 'pt', KO: 'ko', JA: 'ja' };
 const LANG_KEY = 'pmg-lang';
 
-// Remembers the chosen language across the Pink Mountain pages.
+// The language comes from ?lang=xx in the address first, then from the last
+// choice on this device, so a link opened in a new tab keeps the language.
 export function useLanguage() {
   const [lang, setLang] = React.useState(() => {
+    try {
+      const fromUrl = (new URLSearchParams(window.location.search).get('lang') || '').toUpperCase();
+      if (HTML_LANG[fromUrl]) return fromUrl;
+    } catch (_) { /* ignore */ }
     try {
       const saved = localStorage.getItem(LANG_KEY);
       if (saved && HTML_LANG[saved]) return saved;
@@ -142,6 +147,13 @@ export function useLanguage() {
 
   React.useEffect(() => {
     try { localStorage.setItem(LANG_KEY, lang); } catch (_) { /* ignore */ }
+    // Keep the address in step, so sharing or copying the link keeps the language.
+    try {
+      const url = new URL(window.location.href);
+      if (lang === 'EN') url.searchParams.delete('lang');
+      else url.searchParams.set('lang', lang.toLowerCase());
+      window.history.replaceState(window.history.state, '', url);
+    } catch (_) { /* ignore */ }
     const prev = document.documentElement.lang;
     document.documentElement.lang = HTML_LANG[lang];
     return () => { document.documentElement.lang = prev; };
@@ -278,4 +290,10 @@ export function LanguageSwitch({ lang, onChange }) {
       )}
     </SwitchWrap>
   );
+}
+
+// Adds the current language to a link inside this site.
+export function withLang(href, lang) {
+  if (!href.startsWith('/') || lang === 'EN') return href;
+  return `${href}${href.includes('?') ? '&' : '?'}lang=${lang.toLowerCase()}`;
 }

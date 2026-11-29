@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Page, TopNav, NavRow, Title, Subtitle, Media, Section, SectionTitle, Text, InfoList,
-  LanguageSwitch, useLanguage,
+  LanguageSwitch, useLanguage, withLang,
 } from '../PinkMountain/ui';
 import humbiverseMainImage from '../../assets/images/humbiverse_main.jpg';
 
@@ -115,7 +115,7 @@ const HumbiverseSellSheet = () => {
     <Page>
       <NavRow>
         <TopNav>
-          <a href="/board-games">← {t.back}</a>
+          <a href={withLang('/board-games', lang)}>← {t.back}</a>
           <span aria-hidden="true">·</span>
           <a href="/">{t.home}</a>
         </TopNav>
