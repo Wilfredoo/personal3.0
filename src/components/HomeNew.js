@@ -86,15 +86,6 @@ const ContentPanel = styled.div`
   }
 `;
 
-const Role = styled.div`
-  font-size: 0.65rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: #2e2e2e;
-  margin-bottom: 3rem;
-  font-weight: 700;
-`;
-
 /* ─── Nav rows ───────────────────────────────────────────── */
 
 const NavList = styled.div`
@@ -235,8 +226,6 @@ const HomeNew = () => {
           </ContentView>
         ) : (
           <>
-            <Role>Filmmaker</Role>
-
             <NavList>
               <NavRow onClick={() => setView('up-to')}>
                 What I'm Up To

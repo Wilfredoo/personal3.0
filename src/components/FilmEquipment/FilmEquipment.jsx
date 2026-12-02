@@ -5,9 +5,6 @@ import {
   EquipmentContainer,
   EquipmentHeader,
   Subtitle,
-  LocationRow,
-  LocationBadge,
-  HomeBase,
   SectionTitle,
   EquipmentList,
   EquipmentItem,
@@ -31,8 +28,6 @@ const texts = {
   EN: {
     header: "Videography & Storytelling",
     subtitle: "Berlin · Worldwide",
-    currentLocation: "📍 In Portugal",
-    homeBase: "Home base: Berlin, Germany",
     equipment: {
       Camera: ["Blackmagic Pocket Cinema Camera 4K"],
       Lenses: [
@@ -65,8 +60,6 @@ const texts = {
   DE: {
     header: "Videografie & Storytelling",
     subtitle: "Berlin · Weltweit",
-    currentLocation: "📍 In Portugal bis 18. Juni",
-    homeBase: "Heimatbasis: Berlin, Deutschland",
     equipment: {
       Kamera: ["Blackmagic Pocket Cinema Camera 4K"],
       Objektive: [
@@ -99,8 +92,6 @@ const texts = {
   PT: {
     header: "Videografia & Storytelling",
     subtitle: "Berlim · Mundial",
-    currentLocation: "📍 Em Portugal até 18 de junho",
-    homeBase: "Base: Berlim, Alemanha",
     equipment: {
       Câmera: ["Blackmagic Pocket Cinema Camera 4K"],
       Lentes: [
@@ -149,11 +140,6 @@ const FilmEquipment = () => {
       {/* ── Header ── */}
       <EquipmentHeader>{t.header}</EquipmentHeader>
       <Subtitle>{t.subtitle}</Subtitle>
-
-      <LocationRow>
-        <LocationBadge>{t.currentLocation}</LocationBadge>
-        <HomeBase>{t.homeBase}</HomeBase>
-      </LocationRow>
 
       <LanguageSelect value={language} onChange={e => setLanguage(e.target.value)}>
         <option value="EN">🇬🇧 English</option>
