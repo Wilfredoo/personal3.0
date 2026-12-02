@@ -6,7 +6,7 @@ const WhatImUpTo = () => (
 <Text>
 I’m currently developing the script for <a href="/healingisforgetting">Healing Is Forgetting</a>.
 </Text>
-<Text>
+<Text style={{ marginTop: '1.6em' }}>
 Also making <a href="/boardgames">board games</a>.
 </Text>
   </TextContainer>
