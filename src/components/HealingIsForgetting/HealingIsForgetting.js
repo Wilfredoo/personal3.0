@@ -133,7 +133,7 @@ export default function HealingIsForgetting() {
         </Synopsis>
 
         <Status>
-          <StatusItem>Full draft complete <span>— {scriptVersion.version}, {scriptVersion.date} (not final yet)</span></StatusItem>
+          <StatusItem>Complete draft <span>— Version {scriptVersion.version.replace(/^v/, '')}, {scriptVersion.date} (revisions ongoing)</span></StatusItem>
           <StatusItem>Funding applied <span>— Kuratorium junger deutscher Film (pending)</span></StatusItem>
           <StatusItem>Special Mention <span>— Interfilm Berlin 2023</span></StatusItem>
         </Status>
