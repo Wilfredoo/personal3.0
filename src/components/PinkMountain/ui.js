@@ -131,7 +131,7 @@ const HTML_LANG = { EN: 'en', DE: 'de', PT: 'pt', KO: 'ko', JA: 'ja' };
 const LANG_KEY = 'pmg-lang';
 
 // The language comes from ?lang=xx in the address first, then from the last
-// choice on this device, so a link opened in a new tab keeps the language.
+// choice on this device, then from the browser's language, else English.
 export function useLanguage() {
   const [lang, setLang] = React.useState(() => {
     try {
@@ -142,6 +142,14 @@ export function useLanguage() {
       const saved = localStorage.getItem(LANG_KEY);
       if (saved && HTML_LANG[saved]) return saved;
     } catch (_) { /* storage unavailable */ }
+    // First visit: use the browser's language if we have it (e.g. Korean in Korea).
+    try {
+      const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (const pref of prefs) {
+        const code = (pref || '').slice(0, 2).toUpperCase();
+        if (HTML_LANG[code]) return code;
+      }
+    } catch (_) { /* ignore */ }
     return 'EN';
   });
 
