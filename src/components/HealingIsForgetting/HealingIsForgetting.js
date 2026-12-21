@@ -39,7 +39,7 @@ import {
 } from './Styles';
 
 const CORRECT_PASSWORD = 'healing2026';
-const LAST_UPDATED = 'November 18, 2026';
+const LAST_UPDATED = 'December 21, 2026';
 const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;600&display=swap';
 
 const openTo = [
