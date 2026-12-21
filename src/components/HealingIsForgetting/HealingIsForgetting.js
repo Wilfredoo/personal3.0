@@ -94,6 +94,7 @@ export default function HealingIsForgetting() {
       setError('Something went wrong downloading the PDF. Please try again.');
     }
     setIsDownloading(false);
+    };
 
   return (
     <Page>
