@@ -81,16 +81,19 @@ export default function HealingIsForgetting() {
       return;
     }
 
+// AFTER
     setIsDownloading(true);
     try {
-      // Loaded on demand so the script text isn't part of the main bundle
-      const { default: downloadScriptPdf } = await import('./scriptPdf');
-      downloadScriptPdf();
+      const link = document.createElement('a');
+      link.href = '/Healing_is_forgetting_v6.pdf';
+      link.download = 'Healing_is_forgetting_v6.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     } catch (_) {
-      setError('Something went wrong creating the PDF. Please try again.');
+      setError('Something went wrong downloading the PDF. Please try again.');
     }
     setIsDownloading(false);
-  };
 
   return (
     <Page>
