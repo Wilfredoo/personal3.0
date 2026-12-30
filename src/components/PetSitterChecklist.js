@@ -49,6 +49,11 @@ function fmtDate(d) {
   return `${WD[d.getDay()]} ${d.getMonth() + 1}/${d.getDate()}`;
 }
 
+function withAddress(contact, address) {
+  const a = (address || '').trim();
+  return a ? [contact, a].filter(Boolean).join(' · ') : contact;
+}
+
 function namePhone(name, code, phone) {
   const num = (phone || '').trim();
   const full = num ? [(code || '').trim(), num].filter(Boolean).join(' ') : '';
@@ -83,8 +88,8 @@ function Reminders({ f, rangeLabel }) {
         <div><span className="rem-k">Dates</span><span className="val">{rangeLabel}</span></div>
         <div><span className="rem-k">Times</span><Val v={timesLabel(f)} /></div>
         <div className="rem-wide"><span className="rem-k">Most important</span><Val v={(f.mostImportant || '').trim()} /></div>
-        <div><span className="rem-k">Primary</span><Val v={namePhone(f.primary, f.primaryCode, f.primaryPhone)} /></div>
-        <div><span className="rem-k">Backup</span><Val v={namePhone(f.backup, f.backupCode, f.backupPhone)} /></div>
+        <div><span className="rem-k">Primary</span><Val v={withAddress(namePhone(f.primary, f.primaryCode, f.primaryPhone), f.primaryAddress)} /></div>
+        <div><span className="rem-k">Backup</span><Val v={withAddress(namePhone(f.backup, f.backupCode, f.backupPhone), f.backupAddress)} /></div>
         <div><span className="rem-k">Address</span><Val v={composeAddress(f)} /></div>
         <div><span className="rem-k">Landmark</span><Val v={f.landmark} /></div>
         <div className="rem-wide rem-blank"><span className="rem-k">Other things to remember</span><span className="val val--blank rem-blank-line" /></div>
@@ -108,8 +113,8 @@ function EmergencyCard({ f, copy }) {
 
       <div className="ec-block">
         <p className="ec-head">Emergency</p>
-        <div className="ec-line"><span className="ec-k">Primary contact</span><Val v={namePhone(f.primary, f.primaryCode, f.primaryPhone)} /></div>
-        <div className="ec-line"><span className="ec-k">Backup contact (or vet)</span><Val v={namePhone(f.backup, f.backupCode, f.backupPhone)} /></div>
+        <div className="ec-line"><span className="ec-k">Primary contact</span><Val v={withAddress(namePhone(f.primary, f.primaryCode, f.primaryPhone), f.primaryAddress)} /></div>
+        <div className="ec-line"><span className="ec-k">Backup contact (or vet)</span><Val v={withAddress(namePhone(f.backup, f.backupCode, f.backupPhone), f.backupAddress)} /></div>
       </div>
     </div>
   );
@@ -120,8 +125,8 @@ function PetSitterChecklist() {
     petNames: '', startDate: '', endDate: '',
     arrivalTime: '', departureTime: '',
     mostImportant: '',
-    primary: '', primaryCode: '+49', primaryPhone: '',
-    backup: '', backupCode: '+49', backupPhone: '',
+    primary: '', primaryCode: '+49', primaryPhone: '', primaryAddress: '',
+    backup: '', backupCode: '+49', backupPhone: '', backupAddress: '',
     street: '', houseNumber: '', postalCode: '', careOf: '',
     landmark: '', notes: '',
   });
@@ -129,6 +134,7 @@ function PetSitterChecklist() {
 
   const [dialog, setDialog] = useState(false);
   const [status, setStatus] = useState('choose'); // 'choose' | 'working' | 'saved' | 'wilfredo'
+  const [packB64, setPackB64] = useState(''); // the generated PDF, kept for the Download button
   const [sendError, setSendError] = useState('');
   const [formError, setFormError] = useState('');
 
@@ -260,15 +266,12 @@ function PetSitterChecklist() {
       }
       if (!res.ok) throw new Error((await res.text()) || `HTTP ${res.status}`);
 
-      // Then download a single combined file to the owner's device.
-      // One file avoids browsers blocking a second programmatic download.
-      if (opts.download) {
-        const pet = (f.petNames || 'pet').trim().replace(/\s+/g, '-');
-        downloadB64(combinedB64, `pet-sitter-pack-${pet}.pdf`);
-      }
+      // Keep the PDF so the owner can download it with a tap. A tap is needed:
+      // iPhones and iPads block downloads that don't come straight from one,
+      // and opening the browser's print dialog printed the page, not the PDF.
+      if (opts.download) setPackB64(combinedB64);
 
       setStatus(opts.download ? 'saved' : 'wilfredo');
-      if (opts.print) setTimeout(() => window.print(), 600);
     } catch (err) {
       setSendError(`Could not send: ${err.message}`);
       setStatus('choose');
@@ -808,6 +811,10 @@ function PetSitterChecklist() {
               </div>
             </div>
           </div>
+          <div className="field">
+            <span className="field-name">Their address <span style={{textTransform:'none',opacity:0.6}}>(optional)</span></span>
+            <input type="text" value={f.primaryAddress} onChange={set('primaryAddress')} autoComplete="off" />
+          </div>
           <div className="row2">
             <div className="field">
               <span className="field-name">Name of backup contact (or vet)</span>
@@ -827,6 +834,10 @@ function PetSitterChecklist() {
                 <input type="tel" value={f.backupPhone} onChange={set('backupPhone')} autoComplete="off" />
               </div>
             </div>
+          </div>
+          <div className="field">
+            <span className="field-name">Their address <span style={{textTransform:'none',opacity:0.6}}>(optional)</span></span>
+            <input type="text" value={f.backupAddress} onChange={set('backupAddress')} autoComplete="off" />
           </div>
         </section>
 
@@ -899,7 +910,7 @@ function PetSitterChecklist() {
 
       {/* Dialog */}
       {dialog && (
-        <div className="dlg-overlay" onClick={() => status === 'choose' && closeDialog()}>
+        <div className="dlg-overlay no-print" onClick={() => status === 'choose' && closeDialog()}>
           <div className="dlg" onClick={e => e.stopPropagation()}>
             {status === 'choose' && (
               <>
@@ -908,7 +919,7 @@ function PetSitterChecklist() {
                   Please print it and have it ready for Wilfredo's arrival. What will you do?
                 </p>
                 <div className="dlg-btns">
-                  <button className="dlg-btn dlg-btn--primary" onClick={() => handleChoice('Owner will print it', { download: true, print: true })}>
+                  <button className="dlg-btn dlg-btn--primary" onClick={() => handleChoice('Owner will print it', { download: true })}>
                     I will print it
                   </button>
                   <button className="dlg-btn" onClick={() => handleChoice('You have to print it')}>
@@ -930,13 +941,24 @@ function PetSitterChecklist() {
 
             {status === 'saved' && (
               <>
-                <p className="dlg-title">PDF saved!</p>
+                <p className="dlg-title">Your PDF is ready!</p>
                 <p className="dlg-body">
-                  Please print it. Looking forward!
+                  Download it and print it before Wilfredo arrives. Looking forward!
                 </p>
-                <button className="dlg-btn dlg-btn--primary" onClick={closeDialog}>
-                  Close
-                </button>
+                <div className="dlg-btns">
+                  <button
+                    className="dlg-btn dlg-btn--primary"
+                    onClick={() => {
+                      const pet = (f.petNames || 'pet').trim().replace(/\s+/g, '-');
+                      downloadB64(packB64, `pet-sitter-pack-${pet}.pdf`);
+                    }}
+                  >
+                    Download PDF
+                  </button>
+                  <button className="dlg-btn" onClick={closeDialog}>
+                    Close
+                  </button>
+                </div>
               </>
             )}
 
