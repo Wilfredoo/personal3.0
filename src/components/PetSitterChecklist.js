@@ -192,13 +192,17 @@ function PetSitterChecklist() {
     return { emergencyB64, taskB64, combinedB64 };
   };
 
+  // Uses a Blob URL rather than a data: URL, which iPhones and iPads handle better.
   const downloadB64 = (b64, filename) => {
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
     const a = document.createElement('a');
-    a.href = 'data:application/pdf;base64,' + b64;
+    a.href = url;
     a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
   };
 
   const openDialog = () => {
@@ -242,20 +246,26 @@ function PetSitterChecklist() {
     try {
       const { emergencyB64, taskB64, combinedB64 } = await generatePDFs();
 
-      // Download a single combined file to the owner's device (options 1 and 2).
+      // Email both PDFs to Wilfredo first. Starting the download before this
+      // made iPads cancel the request ("Load failed").
+      let res;
+      try {
+        res = await fetch('/.netlify/functions/notify-petsitter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...f, ownerChoice: choiceLabel, emergencyB64, taskB64 }),
+        });
+      } catch (_) {
+        throw new Error('the connection to the server dropped. Please check your internet connection and try again.');
+      }
+      if (!res.ok) throw new Error((await res.text()) || `HTTP ${res.status}`);
+
+      // Then download a single combined file to the owner's device.
       // One file avoids browsers blocking a second programmatic download.
       if (opts.download) {
         const pet = (f.petNames || 'pet').trim().replace(/\s+/g, '-');
         downloadB64(combinedB64, `pet-sitter-pack-${pet}.pdf`);
       }
-
-      // Email both PDFs to Wilfredo
-      const res = await fetch('/.netlify/functions/notify-petsitter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...f, ownerChoice: choiceLabel, emergencyB64, taskB64 }),
-      });
-      if (!res.ok) throw new Error((await res.text()) || `HTTP ${res.status}`);
 
       setStatus(opts.download ? 'saved' : 'wilfredo');
       if (opts.print) setTimeout(() => window.print(), 600);
