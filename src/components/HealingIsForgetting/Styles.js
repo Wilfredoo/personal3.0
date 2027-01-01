@@ -126,24 +126,10 @@ export const Caption = styled.figcaption`
 
 /* ─── Text ───────────────────────────────────────────────── */
 
-export const Logline = styled.blockquote`
-  font-family: ${serif};
-  font-size: clamp(1.25rem, 3.2vw, 1.5rem);
-  line-height: 1.55;
-  color: ${ink};
-  margin: 1.6rem 0 2rem;
-  padding: 0.2rem 0 0.2rem 1.4rem;
-  border-left: 2px solid ${ink};
-
-  @media (max-width: 640px) {
-    padding-left: 1rem;
-  }
-`;
-
 export const Synopsis = styled.p`
   font-size: 1rem;
   line-height: 1.75;
-  margin: 0 0 2rem;
+  margin: 1.8rem 0 2rem;
 
   em {
     font-family: ${serif};
@@ -327,6 +313,21 @@ export const ToggleButton = styled.button`
   cursor: pointer;
   color: ${muted};
   display: flex;
+`;
+
+export const SampleLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: ${accent};
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+
+  &:hover { color: ${ink}; }
 `;
 
 export const DownloadButton = styled.button`
