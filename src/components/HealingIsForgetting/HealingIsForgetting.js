@@ -13,7 +13,6 @@ import {
   Figure,
   Sketch,
   Caption,
-  Logline,
   Synopsis,
   Status,
   StatusItem,
@@ -34,12 +33,13 @@ import {
   PasswordInput,
   ToggleButton,
   DownloadButton,
+  SampleLink,
   ErrorMessage,
   Copyright
 } from './Styles';
 
 const CORRECT_PASSWORD = 'healing2026';
-const LAST_UPDATED = 'December 21, 2026';
+const LAST_UPDATED = 'January 1, 2027';
 const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;600&display=swap';
 
 const openTo = [
@@ -106,7 +106,7 @@ export default function HealingIsForgetting() {
             <Subtitle>Heilung ist Vergessen</Subtitle>
           </div>
           <Meta>
-            approx. 15 min · Fiction / <span style={{ whiteSpace: 'nowrap' }}>Near-future</span> · German / English
+            approx. 15 min · Fiction / <span style={{ whiteSpace: 'nowrap' }}>Late 2030s</span> · German / English
             <Updated>Last updated: {LAST_UPDATED}</Updated>
           </Meta>
         </Header>
@@ -115,14 +115,6 @@ export default function HealingIsForgetting() {
           <Sketch src={sketch} alt="Pencil sketch of U-Bahn commuters wearing visors, with Sophie knitting in the middle" />
           <Caption>Sketch by Maja Ola</Caption>
         </Figure>
-
-        <Logline>
-          Berlin, late 2030s. Memory editing has hit the mainstream. Sophie, 39, has spent her last
-          years working as a Recordkeeper — collecting what people leave behind before they get
-          their memories deleted at will. A new law makes her job obsolete. Her partner ships out
-          to Taiwan. Their last night together splits into two versions of itself — one real and
-          deleted, another edited and improved.
-        </Logline>
 
         <Synopsis>
           Sophie works as a Recordkeeper at <em>Healing is Forgetting</em> — the leading Neuro Emotional
@@ -189,6 +181,13 @@ export default function HealingIsForgetting() {
             </DownloadButton>
           </ScriptForm>
           {error && <ErrorMessage>{error}</ErrorMessage>}
+          <SampleLink
+            href="/Healing_is_forgetting_v6_sample.pdf"
+            download="Healing_is_forgetting_v6_sample.pdf"
+          >
+            <Download size={15} />
+            Download a sample — title page + first 3 pages, no password needed
+          </SampleLink>
         </ScriptBox>
 
         <Copyright>© 2026 Wilfredo Casas. All rights reserved.</Copyright>
