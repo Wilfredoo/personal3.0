@@ -1,5 +1,10 @@
 import styled, { keyframes } from 'styled-components';
 
+const reveal = keyframes`
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+`;
+
 const fadeUp = keyframes`
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -78,7 +83,8 @@ export const Title = styled.h1`
 export const Subtitle = styled.p`
   font-family: ${serif};
   font-style: italic;
-  font-size: 1.25rem;
+  font-weight: 500;
+  font-size: 1.35rem;
   color: ${muted};
   margin: 0.35rem 0 0;
 `;
@@ -112,7 +118,9 @@ export const MetaLabel = styled.dt`
 export const MetaValue = styled.dd`
   margin: 0;
   font-family: ${serif};
-  font-size: 1.05rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
   color: ${ink};
 `;
 
@@ -120,6 +128,15 @@ export const MetaValue = styled.dd`
 
 export const Figure = styled.figure`
   margin: 1.6rem 0 0;
+`;
+
+export const SketchButton = styled.button`
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
 `;
 
 export const Sketch = styled.img`
@@ -145,13 +162,52 @@ export const Caption = styled.figcaption`
   margin-top: 0.3rem;
 `;
 
+export const Lightbox = styled.div`
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(20, 18, 16, 0.92);
+  cursor: zoom-out;
+  animation: ${reveal} 0.2s ease-out;
+`;
+
+export const LightboxImage = styled.img`
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #fff;
+`;
+
+export const LightboxClose = styled.button`
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+
+  &:hover { background: rgba(255, 255, 255, 0.25); }
+`;
+
 /* ─── Text ───────────────────────────────────────────────── */
 
 export const LookingFor = styled.p`
   font-size: 0.95rem;
   line-height: 1.6;
   color: ${body};
-  margin: 0.9rem 0 0;
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  background: #f6f4ef;
+  border-left: 3px solid ${accent};
+  border-radius: 0 3px 3px 0;
 
   strong {
     font-weight: 600;
@@ -172,7 +228,9 @@ export const Synopsis = styled.p`
   max-width: 62ch;
   font-size: 0.95rem;
   line-height: 1.75;
-  margin: 1.8rem 0 2rem;
+  margin: 1.8rem 0 0;
+
+  & + & { margin-top: 1rem; }
 
   em {
     font-family: ${serif};
@@ -184,7 +242,8 @@ export const Synopsis = styled.p`
 
 export const Status = styled.ul`
   list-style: none;
-  margin: 0;
+  margin: 2rem 0 0;
+  font-variant-numeric: lining-nums;
   padding: 1.1rem 0;
   border-top: 1px solid ${rule};
   border-bottom: 1px solid ${rule};
@@ -206,7 +265,8 @@ export const StatusItem = styled.li`
     color: ${ink};
     font-family: ${serif};
     font-style: italic;
-    font-size: 1.1em;
+    font-weight: 500;
+    font-size: 1.12em;
     text-decoration: none;
     border-bottom: 1px solid ${rule};
   }
@@ -243,11 +303,13 @@ export const WorkList = styled.ul`
 export const WorkItem = styled.li`
   font-size: 0.95rem;
   color: ${muted};
+  font-variant-numeric: lining-nums;
   overflow-wrap: anywhere;
 
   a {
     font-family: ${serif};
     font-style: italic;
+    font-weight: 500;
     font-size: 1.15em;
     color: ${ink};
     text-decoration: none;
@@ -277,6 +339,15 @@ export const ContactName = styled.p`
   margin: 0;
 `;
 
+export const ContactRole = styled.p`
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: ${muted};
+  margin: 0.15rem 0 0.2rem;
+`;
+
 export const ContactEmail = styled.a`
   font-size: 0.92rem;
   color: ${muted};
@@ -289,6 +360,7 @@ export const ContactEmail = styled.a`
 
 export const ScriptBox = styled.section`
   margin-top: 2.6rem;
+  scroll-margin-top: 1.5rem;
   padding: 1.6rem;
   background: #f6f6f5;
   border-radius: 4px;
@@ -316,9 +388,20 @@ export const ScriptVersion = styled.p`
 
 export const Updated = styled.span`
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
   font-size: 0.78rem;
   color: ${muted};
   margin-top: 0.35rem;
+`;
+
+export const JumpLink = styled.a`
+  font-weight: 600;
+  color: ${accent};
+  text-decoration: none;
+
+  &:hover { color: ${ink}; }
 `;
 
 export const ScriptActions = styled.div`
@@ -367,6 +450,7 @@ export const PasswordToggle = styled.button`
 
 export const ScriptForm = styled.form`
   display: flex;
+  animation: ${reveal} 0.2s ease-out;
   gap: 0.5rem;
   max-width: 420px;
   margin-top: 0.6rem;
