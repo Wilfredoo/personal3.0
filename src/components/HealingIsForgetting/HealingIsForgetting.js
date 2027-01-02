@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Eye, EyeOff, Download } from 'lucide-react';
+import { Eye, EyeOff, Download, Mail } from 'lucide-react';
 import sketch from '../../assets/images/healing_sketch_maja_ola.jpg';
 import scriptVersion from './scriptVersion';
+import pageMeta from './pageMeta.json';
 import {
   Page,
   Sheet,
@@ -10,33 +11,40 @@ import {
   Title,
   Subtitle,
   Meta,
+  MetaRow,
+  MetaLabel,
+  MetaValue,
+  Updated,
   Figure,
   Sketch,
   Caption,
+  Logline,
+  LookingFor,
   Synopsis,
   Status,
   StatusItem,
-  Footer,
+  StatusLabel,
+  PreviousWork,
   Label,
-  Tags,
-  Tag,
+  WorkList,
+  WorkItem,
   Contact,
   ContactName,
   ContactEmail,
   ScriptBox,
   ScriptTitle,
-  ScriptNote,
   ScriptVersion,
-  Updated,
+  ScriptActions,
+  SampleButton,
+  SampleText,
+  SampleHint,
+  RequestButton,
+  PasswordToggle,
   ScriptForm,
   PasswordWrapper,
   PasswordInput,
   ToggleButton,
   DownloadButton,
-  SampleButton,
-  SampleText,
-  SampleHint,
-  FullScriptLabel,
   ErrorMessage,
   Copyright
 } from './Styles';
@@ -45,17 +53,20 @@ const CORRECT_PASSWORD = 'healing2026';
 const LAST_UPDATED = 'January 2, 2027';
 const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;600&display=swap';
 
-const openTo = [
-  { label: 'Co-producer', primary: true },
-  { label: 'Cinematographer', primary: true },
-  { label: 'Script feedback', primary: true },
-  { label: 'Funding' },
-  { label: 'Residency' }
+const REQUEST_MAILTO = `mailto:inbox@wilfredocasas.com?subject=${encodeURIComponent('Script request - Healing is Forgetting')}`;
+const FOREWARNED_URL = 'https://www.youtube.com/watch?v=l9mCOTcxluI';
+
+const previousWork = [
+  { title: 'Forewarned', year: '2023', runtime: '7 min', url: FOREWARNED_URL, note: 'Special Mention, INTERFILM Berlin 2023' },
+  { title: 'Anoche', year: '2026', url: 'https://www.youtube.com/watch?v=BjrMTEY5gMs' },
+  { title: 'The Last Day in the Life of the Man Who Died', year: '2026', url: 'https://www.youtube.com/watch?v=KeXW96sXbbI' },
+  { title: 'A perspective', year: '2025', url: 'https://www.youtube.com/watch?v=jf90w996Jq8' }
 ];
 
 export default function HealingIsForgetting() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordForm, setShowPasswordForm] = useState(false);
   const [error, setError] = useState('');
   const [isDownloading, setIsDownloading] = useState(false);
 
@@ -109,7 +120,9 @@ export default function HealingIsForgetting() {
             <Subtitle>Heilung ist Vergessen</Subtitle>
           </div>
           <Meta>
-            approx. 15 min · Fiction / <span style={{ whiteSpace: 'nowrap' }}>Late 2030s</span> · German / English
+            <MetaRow><MetaLabel>Runtime</MetaLabel><MetaValue>approx. 15 min</MetaValue></MetaRow>
+            <MetaRow><MetaLabel>Format</MetaLabel><MetaValue>Sci-fi drama, set in the late 2030s</MetaValue></MetaRow>
+            <MetaRow><MetaLabel>Language</MetaLabel><MetaValue>German / English</MetaValue></MetaRow>
             <Updated>Last updated: {LAST_UPDATED}</Updated>
           </Meta>
         </Header>
@@ -118,6 +131,12 @@ export default function HealingIsForgetting() {
           <Sketch src={sketch} alt="Pencil sketch of U-Bahn commuters wearing visors, with Sophie knitting in the middle" />
           <Caption>Sketch by Maja Ola</Caption>
         </Figure>
+
+        <Logline>{pageMeta.logline}</Logline>
+
+        <LookingFor>
+          <strong>Looking for:</strong> script feedback, a producer, a cinematographer, and introductions to funders or residencies.
+        </LookingFor>
 
         <Synopsis>
           Sophie works in Documentation, informally known as Recordkeeping, at <em>Healing is Forgetting</em>,
@@ -134,73 +153,96 @@ export default function HealingIsForgetting() {
         </Synopsis>
 
         <Status>
-          <StatusItem>Complete draft <span>— Version {scriptVersion.version.replace(/^v/, '')}, {scriptVersion.date} (revisions ongoing)</span></StatusItem>
-          <StatusItem>Funding applied <span>— Kuratorium junger deutscher Film (pending)</span></StatusItem>
-          <StatusItem>Special Mention <span>— Interfilm Berlin 2023</span></StatusItem>
+          <StatusItem>
+            <StatusLabel>Script</StatusLabel>
+            Draft {scriptVersion.version}, {scriptVersion.date}
+          </StatusItem>
+          <StatusItem>
+            <StatusLabel>Funding applied</StatusLabel>
+            Kuratorium junger deutscher Film (pending)
+          </StatusItem>
+          <StatusItem>
+            <StatusLabel>Special Mention</StatusLabel>
+            <a href={FOREWARNED_URL} target="_blank" rel="noopener noreferrer">Forewarned</a> (2023), German Competition, INTERFILM Berlin 2023
+          </StatusItem>
         </Status>
 
-        <Footer>
-          <div>
-            <Label>Open to</Label>
-            <Tags>
-              {openTo.map(({ label, primary }) => (
-                <Tag key={label} $primary={primary}>{label}</Tag>
-              ))}
-            </Tags>
-          </div>
-          <Contact>
-            <ContactName>Wilfredo Casas</ContactName>
-            <ContactEmail href="mailto:inbox@wilfredocasas.com">inbox@wilfredocasas.com</ContactEmail>
-          </Contact>
-        </Footer>
+        <PreviousWork>
+          <Label>Previous work</Label>
+          <WorkList>
+            {previousWork.map(({ title, year, runtime, url, note }) => (
+              <WorkItem key={url}>
+                <a href={url} target="_blank" rel="noopener noreferrer">{title}</a>
+                <span> ({[year, runtime].filter(Boolean).join(', ')})</span>
+                {note && <span> — {note}</span>}
+              </WorkItem>
+            ))}
+          </WorkList>
+        </PreviousWork>
+
+        <Contact>
+          <ContactName>Wilfredo Casas</ContactName>
+          <ContactEmail href="mailto:inbox@wilfredocasas.com">inbox@wilfredocasas.com</ContactEmail>
+        </Contact>
 
         <ScriptBox>
           <ScriptTitle>Read the script</ScriptTitle>
           <ScriptVersion>Current version: {scriptVersion.version} — {scriptVersion.date}</ScriptVersion>
-          <SampleButton
-            href="/Healing_is_forgetting_v6_sample.pdf"
-            download="Healing_is_forgetting_v6_sample.pdf"
-          >
-            <Download size={20} />
-            <SampleText>
-              Download the first pages
-              <SampleHint>Title page + first 3 pages · no password needed</SampleHint>
-            </SampleText>
-          </SampleButton>
+          <ScriptActions>
+            <SampleButton
+              href="/Healing_is_forgetting_v6_sample.pdf"
+              download="Healing_is_forgetting_v6_sample.pdf"
+            >
+              <Download size={20} />
+              <SampleText>
+                Download a sample
+                <SampleHint>Title page + first 3 pages, no password needed</SampleHint>
+              </SampleText>
+            </SampleButton>
+            <RequestButton href={REQUEST_MAILTO}>
+              <Mail size={18} />
+              Request the full script
+            </RequestButton>
+          </ScriptActions>
 
-          <FullScriptLabel>Full script</FullScriptLabel>
-          <ScriptNote>
-            The script is password-protected. Email{' '}
-            <a href="mailto:inbox@wilfredocasas.com">inbox@wilfredocasas.com</a> to request access.
-          </ScriptNote>
-          <ScriptForm onSubmit={handleDownload}>
-            <PasswordWrapper>
-              <PasswordInput
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
-                autoComplete="current-password"
-                aria-label="Script password"
-                required
-              />
-              <ToggleButton
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </ToggleButton>
-            </PasswordWrapper>
-            <DownloadButton type="submit" disabled={isDownloading}>
-              <Download size={16} />
-              {isDownloading ? 'Preparing…' : 'Download full script'}
-            </DownloadButton>
-          </ScriptForm>
+          <PasswordToggle
+            type="button"
+            onClick={() => setShowPasswordForm(!showPasswordForm)}
+            aria-expanded={showPasswordForm}
+            aria-controls="script-password-form"
+          >
+            I have a password
+          </PasswordToggle>
+          {showPasswordForm && (
+            <ScriptForm id="script-password-form" onSubmit={handleDownload}>
+              <PasswordWrapper>
+                <PasswordInput
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter password"
+                  autoComplete="current-password"
+                  aria-label="Script password"
+                  required
+                />
+                <ToggleButton
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </ToggleButton>
+              </PasswordWrapper>
+              <DownloadButton type="submit" disabled={isDownloading}>
+                <Download size={14} />
+                {isDownloading ? 'Preparing…' : 'Download script'}
+              </DownloadButton>
+            </ScriptForm>
+          )}
           {error && <ErrorMessage>{error}</ErrorMessage>}
         </ScriptBox>
 
-        <Copyright>© 2026 Wilfredo Casas. All rights reserved.</Copyright>
+        <Copyright>© {new Date().getFullYear()} Wilfredo Casas. All rights reserved.</Copyright>
       </Sheet>
     </Page>
   );
