@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Eye, EyeOff, Download, Mail, X } from 'lucide-react';
+import { Eye, EyeOff, Download, FileText, Send, X } from 'lucide-react';
 import sketch from '../../assets/images/healing_sketch_maja_ola.jpg';
-import scriptVersion from './scriptVersion';
 import pageMeta from './pageMeta.json';
 import {
   Page,
@@ -16,42 +15,44 @@ import {
   MetaValue,
   Updated,
   JumpLink,
+  Figure,
   SketchButton,
+  Sketch,
+  Caption,
   Lightbox,
   LightboxImage,
   LightboxClose,
-  ContactRole,
-  Figure,
-  Sketch,
-  Caption,
   Logline,
   LookingFor,
   Synopsis,
-  Status,
-  StatusItem,
-  StatusLabel,
-  PreviousWork,
+  Block,
   Label,
   WorkList,
   WorkItem,
-  Contact,
+  Program,
   ContactName,
+  ContactRole,
   ContactEmail,
   ScriptBox,
   ScriptTitle,
-  ScriptVersion,
   ScriptActions,
   SampleButton,
-  SampleText,
-  SampleHint,
-  RequestButton,
-  PasswordToggle,
+  SecondaryButton,
+  FullPanel,
+  OptionRow,
+  OptionButton,
   ScriptForm,
   PasswordWrapper,
   PasswordInput,
   ToggleButton,
   DownloadButton,
   ErrorMessage,
+  RequestForm,
+  FieldLabel,
+  TextArea,
+  TextInput,
+  Honeypot,
+  SentMessage,
   Copyright
 } from './Styles';
 
@@ -59,20 +60,33 @@ const CORRECT_PASSWORD = 'healing2026';
 const LAST_UPDATED = 'January 2, 2027';
 const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;600&display=swap';
 
-const REQUEST_MAILTO = `mailto:inbox@wilfredocasas.com?subject=${encodeURIComponent('Script request - Healing is Forgetting')}`;
 const FOREWARNED_URL = 'https://www.youtube.com/watch?v=l9mCOTcxluI';
 
+// In year order
 const previousWork = [
   { title: 'Forewarned', year: '2023', runtime: '7 min', url: FOREWARNED_URL, note: 'Special Mention, INTERFILM Berlin 2023' },
+  { title: 'A perspective', year: '2025', url: 'https://www.youtube.com/watch?v=jf90w996Jq8' },
   { title: 'Anoche', year: '2026', url: 'https://www.youtube.com/watch?v=BjrMTEY5gMs' },
-  { title: 'The Last Day in the Life of the Man Who Died', year: '2026', url: 'https://www.youtube.com/watch?v=KeXW96sXbbI' },
-  { title: 'A perspective', year: '2025', url: 'https://www.youtube.com/watch?v=jf90w996Jq8' }
+  { title: 'The Last Day in the Life of the Man Who Died', year: '2026', url: 'https://www.youtube.com/watch?v=KeXW96sXbbI' }
 ];
+
+const applications = [
+  { program: 'Kuratorium junger deutscher Film, Talentfilmförderung Kurzfilm', year: '2026', result: 'Not selected (committee session 1–2 Dec)' },
+  { program: 'Wolfgang Kohlhaase Scholarship (Lupa Film)', year: '2026', result: 'Not selected, from 100+ applications' }
+];
+
+const REQUEST_TEMPLATE = 'I want to read more. Please send me the script. My name is _____ and I am a _____.';
 
 export default function HealingIsForgetting() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [showPasswordForm, setShowPasswordForm] = useState(false);
+  const [isFullOpen, setIsFullOpen] = useState(false);
+  const [fullMode, setFullMode] = useState(null); // 'password' | 'request'
+  const [requestEmail, setRequestEmail] = useState('');
+  const [requestMessage, setRequestMessage] = useState(REQUEST_TEMPLATE);
+  const [requestWebsite, setRequestWebsite] = useState(''); // honeypot
+  const [requestStatus, setRequestStatus] = useState('idle'); // idle | sending | sent | error
+  const [requestError, setRequestError] = useState('');
   const [isSketchOpen, setIsSketchOpen] = useState(false);
   const [error, setError] = useState('');
   const [isDownloading, setIsDownloading] = useState(false);
@@ -125,6 +139,24 @@ export default function HealingIsForgetting() {
     setIsDownloading(false);
     };
 
+  const handleRequest = async (e) => {
+    e.preventDefault();
+    setRequestStatus('sending');
+    setRequestError('');
+    try {
+      const res = await fetch('/.netlify/functions/script-request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: requestEmail, message: requestMessage, website: requestWebsite })
+      });
+      if (!res.ok) throw new Error((await res.text()) || 'The message could not be sent.');
+      setRequestStatus('sent');
+    } catch (err) {
+      setRequestStatus('error');
+      setRequestError(err.message || 'The message could not be sent. Please email inbox@wilfredocasas.com directly.');
+    }
+  };
+
   return (
     <Page>
       <Sheet>
@@ -136,7 +168,7 @@ export default function HealingIsForgetting() {
           </div>
           <Meta>
             <MetaRow><MetaLabel>Runtime</MetaLabel><MetaValue>approx. 15 min</MetaValue></MetaRow>
-            <MetaRow><MetaLabel>Format</MetaLabel><MetaValue>Sci-fi drama, set in the late 2030s</MetaValue></MetaRow>
+            <MetaRow><MetaLabel>Genre</MetaLabel><MetaValue>Sci-fi drama, set in the late 2030s</MetaValue></MetaRow>
             <MetaRow><MetaLabel>Language</MetaLabel><MetaValue>German / English</MetaValue></MetaRow>
             <Updated>
               Last updated: {LAST_UPDATED}
@@ -176,22 +208,7 @@ export default function HealingIsForgetting() {
           and kept.
         </Synopsis>
 
-        <Status>
-          <StatusItem>
-            <StatusLabel>Script</StatusLabel>
-            Draft {scriptVersion.version}, {scriptVersion.date}
-          </StatusItem>
-          <StatusItem>
-            <StatusLabel>Support</StatusLabel>
-            Submitted to Kuratorium junger deutscher Film
-          </StatusItem>
-          <StatusItem>
-            <StatusLabel>Special Mention</StatusLabel>
-            <a href={FOREWARNED_URL} target="_blank" rel="noopener noreferrer">Forewarned</a> (2023), German Competition, INTERFILM Berlin 2023
-          </StatusItem>
-        </Status>
-
-        <PreviousWork>
+        <Block>
           <Label>Previous work</Label>
           <WorkList>
             {previousWork.map(({ title, year, runtime, url, note }) => (
@@ -202,69 +219,131 @@ export default function HealingIsForgetting() {
               </WorkItem>
             ))}
           </WorkList>
-        </PreviousWork>
+        </Block>
 
-        <Contact>
+        <Block>
+          <Label>Applications</Label>
+          <WorkList>
+            {applications.map(({ program, year, result }) => (
+              <WorkItem key={program}>
+                <Program>{program}</Program>
+                <span> ({year}) — {result}</span>
+              </WorkItem>
+            ))}
+          </WorkList>
+        </Block>
+
+        <Block>
           <ContactName>Wilfredo Casas</ContactName>
-          <ContactRole>Writer / Director</ContactRole>
+          <ContactRole>Filmmaker</ContactRole>
           <ContactEmail href="mailto:inbox@wilfredocasas.com">inbox@wilfredocasas.com</ContactEmail>
-        </Contact>
+        </Block>
 
         <ScriptBox id="script">
           <ScriptTitle>Read the script</ScriptTitle>
-          <ScriptVersion>Current version: {scriptVersion.version} — {scriptVersion.date}</ScriptVersion>
           <ScriptActions>
             <SampleButton
               href="/Healing_is_forgetting_v6_sample.pdf"
               download="Healing_is_forgetting_v6_sample.pdf"
             >
-              <Download size={20} />
-              <SampleText>
-                Download a sample
-                <SampleHint>Title page + first 3 pages, no password needed</SampleHint>
-              </SampleText>
+              <Download size={18} />
+              Download script sample
             </SampleButton>
-            <RequestButton href={REQUEST_MAILTO}>
-              <Mail size={18} />
-              Request the full script
-            </RequestButton>
+            <SecondaryButton
+              type="button"
+              onClick={() => { setIsFullOpen(!isFullOpen); setFullMode(null); }}
+              aria-expanded={isFullOpen}
+              aria-controls="full-script-options"
+            >
+              <FileText size={18} />
+              Full script
+            </SecondaryButton>
           </ScriptActions>
 
-          <PasswordToggle
-            type="button"
-            onClick={() => setShowPasswordForm(!showPasswordForm)}
-            aria-expanded={showPasswordForm}
-            aria-controls="script-password-form"
-          >
-            I have a password
-          </PasswordToggle>
-          {showPasswordForm && (
-            <ScriptForm id="script-password-form" onSubmit={handleDownload}>
-              <PasswordWrapper>
-                <PasswordInput
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password"
-                  autoComplete="current-password"
-                  aria-label="Script password"
-                  required
-                />
-                <ToggleButton
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                </ToggleButton>
-              </PasswordWrapper>
-              <DownloadButton type="submit" disabled={isDownloading}>
-                <Download size={14} />
-                {isDownloading ? 'Preparing…' : 'Download script'}
-              </DownloadButton>
-            </ScriptForm>
+          {isFullOpen && (
+            <FullPanel id="full-script-options">
+              <OptionRow>
+                <OptionButton type="button" $active={fullMode === 'password'} aria-pressed={fullMode === 'password'} onClick={() => setFullMode('password')}>
+                  I have a password
+                </OptionButton>
+                <OptionButton type="button" $active={fullMode === 'request'} aria-pressed={fullMode === 'request'} onClick={() => setFullMode('request')}>
+                  Request the script
+                </OptionButton>
+              </OptionRow>
+
+              {fullMode === 'password' && (
+                <>
+                  <ScriptForm onSubmit={handleDownload}>
+                    <PasswordWrapper>
+                      <PasswordInput
+                        type={showPassword ? 'text' : 'password'}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Enter password"
+                        autoComplete="current-password"
+                        aria-label="Script password"
+                        autoFocus
+                        required
+                      />
+                      <ToggleButton
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      >
+                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                      </ToggleButton>
+                    </PasswordWrapper>
+                    <DownloadButton type="submit" disabled={isDownloading}>
+                      <Download size={14} />
+                      {isDownloading ? 'Preparing…' : 'Download script'}
+                    </DownloadButton>
+                  </ScriptForm>
+                  {error && <ErrorMessage>{error}</ErrorMessage>}
+                </>
+              )}
+
+              {fullMode === 'request' && (
+                requestStatus === 'sent' ? (
+                  <SentMessage role="status">Thanks, your request was sent. I'll get back to you by email.</SentMessage>
+                ) : (
+                  <RequestForm onSubmit={handleRequest}>
+                    <FieldLabel htmlFor="request-message">Message</FieldLabel>
+                    <TextArea
+                      id="request-message"
+                      value={requestMessage}
+                      onChange={(e) => setRequestMessage(e.target.value)}
+                      rows={3}
+                      maxLength={3000}
+                      required
+                    />
+                    <FieldLabel htmlFor="request-email">Your email</FieldLabel>
+                    <TextInput
+                      id="request-email"
+                      type="email"
+                      value={requestEmail}
+                      onChange={(e) => setRequestEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      autoComplete="email"
+                      required
+                    />
+                    <Honeypot
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      value={requestWebsite}
+                      onChange={(e) => setRequestWebsite(e.target.value)}
+                    />
+                    <DownloadButton type="submit" disabled={requestStatus === 'sending'}>
+                      <Send size={14} />
+                      {requestStatus === 'sending' ? 'Sending…' : 'Send request'}
+                    </DownloadButton>
+                    {requestStatus === 'error' && <ErrorMessage>{requestError}</ErrorMessage>}
+                  </RequestForm>
+                )
+              )}
+            </FullPanel>
           )}
-          {error && <ErrorMessage>{error}</ErrorMessage>}
         </ScriptBox>
 
         <Copyright>© {new Date().getFullYear()} Wilfredo Casas. All rights reserved.</Copyright>

@@ -31,13 +31,13 @@ export const Page = styled.div`
 `;
 
 export const Sheet = styled.main`
-  max-width: 820px;
+  max-width: 800px;
   margin: 0 auto;
-  padding: 3rem 2.5rem 3rem;
+  padding: 1.75rem 2.5rem 3rem;
   animation: ${fadeUp} 0.5s ease-out;
 
   @media (max-width: 640px) {
-    padding: 2rem 1rem 2rem;
+    padding: 1.25rem 1rem 2rem;
   }
 `;
 
@@ -45,17 +45,11 @@ export const Sheet = styled.main`
 
 export const Header = styled.header`
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.5rem;
-  padding-bottom: 1.4rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding-bottom: 1.1rem;
   border-bottom: 1px solid ${rule};
-
-  @media (max-width: 700px) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.1rem;
-  }
 `;
 
 export const Eyebrow = styled.p`
@@ -74,10 +68,6 @@ export const Title = styled.h1`
   line-height: 1.05;
   color: ${ink};
   margin: 0;
-
-  @media (min-width: 701px) {
-    white-space: nowrap;
-  }
 `;
 
 export const Subtitle = styled.p`
@@ -92,19 +82,28 @@ export const Subtitle = styled.p`
 export const Meta = styled.dl`
   margin: 0;
   display: grid;
-  grid-template-columns: auto auto;
-  column-gap: 0.9rem;
-  row-gap: 0.2rem;
-  align-items: baseline;
-  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.2rem;
 
-  @media (max-width: 700px) {
+  /* Stacked label / value rows on phones */
+  @media (max-width: 640px) {
+    display: grid;
     grid-template-columns: 6rem 1fr;
+    column-gap: 0.9rem;
+    row-gap: 0.2rem;
+    align-items: baseline;
   }
 `;
 
 export const MetaRow = styled.div`
-  display: contents;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+
+  @media (max-width: 640px) {
+    display: contents;
+  }
 `;
 
 export const MetaLabel = styled.dt`
@@ -127,7 +126,7 @@ export const MetaValue = styled.dd`
 /* ─── Sketch ─────────────────────────────────────────────── */
 
 export const Figure = styled.figure`
-  margin: 1.6rem 0 0;
+  margin: 1.2rem 0 0;
 `;
 
 export const SketchButton = styled.button`
@@ -142,7 +141,7 @@ export const SketchButton = styled.button`
 export const Sketch = styled.img`
   display: block;
   width: 100%;
-  aspect-ratio: 2.4 / 1;
+  aspect-ratio: 3 / 1;
   object-fit: cover;
   object-position: center 45%;
 
@@ -225,8 +224,7 @@ export const Logline = styled.p`
 `;
 
 export const Synopsis = styled.p`
-  max-width: 62ch;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.75;
   margin: 1.8rem 0 0;
 
@@ -240,56 +238,13 @@ export const Synopsis = styled.p`
 
 /* ─── Status rows ────────────────────────────────────────── */
 
-export const Status = styled.ul`
-  list-style: none;
-  margin: 2rem 0 0;
-  font-variant-numeric: lining-nums;
-  padding: 1.1rem 0;
-  border-top: 1px solid ${rule};
-  border-bottom: 1px solid ${rule};
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem 1.6rem;
-  font-size: 0.92rem;
-
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-export const StatusItem = styled.li`
-  color: ${ink};
-  line-height: 1.5;
-
-  a {
-    color: ${ink};
-    font-family: ${serif};
-    font-style: italic;
-    font-weight: 500;
-    font-size: 1.12em;
-    text-decoration: none;
-    border-bottom: 1px solid ${rule};
-  }
-
-  a:hover { color: ${accent}; border-color: ${accent}; }
-`;
-
-export const StatusLabel = styled.span`
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: ${muted};
-  margin-bottom: 0.25rem;
-`;
-
 /* ─── Bottom row: open to + contact ──────────────────────── */
 
-export const PreviousWork = styled.section`
-  margin-top: 1.6rem;
-  padding-bottom: 1.2rem;
-  border-bottom: 1px solid ${rule};
+/* A section with a top rule; every block shares the same left edge */
+export const Block = styled.section`
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid ${rule};
 `;
 
 export const WorkList = styled.ul`
@@ -298,6 +253,10 @@ export const WorkList = styled.ul`
   padding: 0;
   display: grid;
   gap: 0.45rem;
+`;
+
+export const Program = styled.span`
+  color: ${ink};
 `;
 
 export const WorkItem = styled.li`
@@ -319,17 +278,13 @@ export const WorkItem = styled.li`
   a:hover { color: ${accent}; border-color: ${accent}; }
 `;
 
-export const Label = styled.p`
+export const Label = styled.h2`
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: ${accent};
-  margin: 0 0 0.6rem;
-`;
-
-export const Contact = styled.div`
-  margin-top: 1.4rem;
+  margin: 0 0 0.8rem;
 `;
 
 export const ContactName = styled.p`
@@ -345,7 +300,7 @@ export const ContactRole = styled.p`
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: ${muted};
-  margin: 0.15rem 0 0.2rem;
+  margin: 0.2rem 0 0.3rem;
 `;
 
 export const ContactEmail = styled.a`
@@ -359,7 +314,7 @@ export const ContactEmail = styled.a`
 /* ─── Script download ────────────────────────────────────── */
 
 export const ScriptBox = styled.section`
-  margin-top: 2.6rem;
+  margin-top: 2rem;
   scroll-margin-top: 1.5rem;
   padding: 1.6rem;
   background: #f6f6f5;
@@ -375,25 +330,18 @@ export const ScriptTitle = styled.h2`
   font-size: 1.5rem;
   font-weight: 500;
   color: ${ink};
-  margin: 0 0 0.3rem;
-`;
-
-export const ScriptVersion = styled.p`
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: ${accent};
-  margin: 0 0 0.5rem;
+  margin: 0;
 `;
 
 export const Updated = styled.span`
   grid-column: 1 / -1;
+  flex-basis: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem 0.9rem;
   font-size: 0.78rem;
   color: ${muted};
-  margin-top: 0.35rem;
+  margin-top: 0.15rem;
 `;
 
 export const JumpLink = styled.a`
@@ -408,44 +356,118 @@ export const ScriptActions = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
-  margin: 1rem 0 0;
+  margin-top: 1rem;
 
   @media (max-width: 560px) {
     flex-direction: column;
   }
 `;
 
-export const RequestButton = styled.a`
+const buttonBase = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.9rem 1.2rem;
+  gap: 0.55rem;
+  padding: 0.85rem 1.3rem;
   border-radius: 4px;
+  font-family: ${sans};
   font-size: 0.95rem;
   font-weight: 600;
-  color: ${ink};
   text-decoration: none;
-  box-shadow: inset 0 0 0 1px ${ink};
-  background: transparent;
-
-  &:hover { background: ${ink}; color: ${paper}; }
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
 `;
 
-export const PasswordToggle = styled.button`
-  display: block;
-  margin: 1.1rem 0 0;
-  padding: 0;
-  background: none;
+export const SecondaryButton = styled.button`
+  ${buttonBase}
   border: none;
+  background: transparent;
+  color: ${ink};
+  box-shadow: inset 0 0 0 1px ${ink};
+
+  &:hover, &[aria-expanded='true'] { background: ${ink}; color: ${paper}; }
+`;
+
+export const FullPanel = styled.div`
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid ${rule};
+  animation: ${reveal} 0.2s ease-out;
+`;
+
+export const OptionRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+`;
+
+export const OptionButton = styled.button`
   font-family: ${sans};
-  font-size: 0.85rem;
-  color: ${muted};
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid ${({ $active }) => ($active ? ink : rule)};
+  background: ${({ $active }) => ($active ? ink : paper)};
+  color: ${({ $active }) => ($active ? paper : body)};
   cursor: pointer;
 
-  &:hover { color: ${ink}; }
+  &:hover { border-color: ${ink}; }
+`;
+
+export const RequestForm = styled.form`
+  display: grid;
+  gap: 0.35rem;
+  max-width: 480px;
+  margin-top: 1rem;
+  animation: ${reveal} 0.2s ease-out;
+
+  button { justify-self: start; margin-top: 0.5rem; }
+`;
+
+export const FieldLabel = styled.label`
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: ${muted};
+  margin-top: 0.4rem;
+`;
+
+const fieldBase = `
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ${sans};
+  font-size: 0.95rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid ${rule};
+  border-radius: 3px;
+  background: ${paper};
+  color: ${ink};
+
+  &:focus { outline: none; border-color: ${accent}; }
+`;
+
+export const TextArea = styled.textarea`
+  ${fieldBase}
+  line-height: 1.5;
+  resize: vertical;
+`;
+
+export const TextInput = styled.input`
+  ${fieldBase}
+`;
+
+export const Honeypot = styled.input`
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+`;
+
+export const SentMessage = styled.p`
+  font-size: 0.95rem;
+  color: ${ink};
+  margin: 1rem 0 0;
 `;
 
 export const ScriptForm = styled.form`
@@ -453,7 +475,7 @@ export const ScriptForm = styled.form`
   animation: ${reveal} 0.2s ease-out;
   gap: 0.5rem;
   max-width: 420px;
-  margin-top: 0.6rem;
+  margin-top: 1rem;
 
   @media (max-width: 480px) {
     flex-direction: column;
@@ -497,45 +519,11 @@ export const ToggleButton = styled.button`
 `;
 
 export const SampleButton = styled.a`
-  flex: 1 1 280px;
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.9rem 1.2rem;
-  border-radius: 4px;
+  ${buttonBase}
   background: ${ink};
   color: ${paper};
-  text-decoration: none;
-  box-shadow: 0 6px 18px rgba(29, 27, 24, 0.18);
-  transition: transform 0.15s ease, background 0.15s ease;
 
-  svg { flex-shrink: 0; }
-
-  &:hover {
-    background: ${accent};
-    transform: translateY(-1px);
-  }
-
-  @media (max-width: 560px) {
-    flex: none;
-  }
-`;
-
-export const SampleText = styled.span`
-  display: flex;
-  flex-direction: column;
-  font-family: ${serif};
-  font-size: 1.35rem;
-  font-weight: 500;
-  line-height: 1.2;
-`;
-
-export const SampleHint = styled.span`
-  font-family: ${sans};
-  font-size: 0.82rem;
-  font-weight: 400;
-  opacity: 0.85;
-  margin-top: 0.25rem;
+  &:hover { background: ${accent}; }
 `;
 
 export const DownloadButton = styled.button`
