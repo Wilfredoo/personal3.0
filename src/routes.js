@@ -31,6 +31,7 @@ import Apps from './components/Apps';
 import TheExplorationMap from './components/TheExplorationMap';
 import BoardGames from './components/BoardGames';
 import PetSitting from './components/PetSitting';
+import PetSittingContact from './components/PetSittingContact';
 import PetSitterChecklist from './components/PetSitterChecklist';
 
 import TreeCloudMountainSea from './components/TreeCloudMountainSea/TreeCloudMountainSea';
@@ -57,6 +58,7 @@ const routes = [
     { path: "/pets", component: <PetSitting /> },
     { path: "/dogs", component: <Navigate to="/petsitting" replace /> },
     { path: "/petsitting/prepare", component: <PetSitterChecklist /> },
+    { path: "/petsitting/contact", component: <PetSittingContact /> },
 
     { path: "/treecloudmountainsea", component: <TreeCloudMountainSea /> },
 
