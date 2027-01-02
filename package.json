@@ -27,7 +27,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build && (react-snap || true)",
+    "build": "react-scripts build && (react-snap || true) && node scripts/route-meta.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
