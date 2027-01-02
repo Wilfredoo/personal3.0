@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { packs, dogCount, catCount, intro as dogsIntro } from './dogsData';
 
 const SAND = '#e2d0ac';
@@ -30,14 +30,6 @@ const reviews = [
   {
     text: 'Boom was happy and well looked after, and Wilfredo even helped with giving him some medication — which can be tricky for a senior rabbit who doesn’t usually take it.',
     who: 'Amber', where: 'Berlin, Germany', when: 'Dec 2025',
-  },
-  {
-    text: 'Very kind and obviously a natural with the dogs who looked happy upon return.',
-    who: 'Julie', where: 'Louvain-la-Neuve, Belgium', when: 'Oct 2025',
-  },
-  {
-    text: 'He frequently looked after Tomomi while I was away for work. With him, she was a happy dog. I can give him my highest recommendation.',
-    who: 'Sophie', where: 'Reference', when: 'Sep 2025',
   },
 ];
 
@@ -75,6 +67,84 @@ const courses = [
     text: 'A 2-day course on reward-based training, how dogs learn, and working with dog owners. Attendance certificate, 10 hours CPD.',
   },
 ];
+
+// Public teaser only. Prices and details come from the pet-services function
+// after the client enters the password.
+const upcoming = [
+  ['First-aid-trained sitting', 'A sitter who knows the signs of an emergency and what to do first.'],
+  ['Manners practice', 'Gentle, reward-based lead walking and recall practice with your dog.'],
+];
+
+function ClientServices() {
+  const [password, setPassword] = useState('');
+  const [data, setData] = useState(null);
+  const [state, setState] = useState('idle'); // idle | loading | wrong | error
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!password.trim()) return;
+    setState('loading');
+    try {
+      const res = await fetch('/.netlify/functions/pet-services', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      if (res.status === 401) { setState('wrong'); return; }
+      if (!res.ok) throw new Error(String(res.status));
+      setData(await res.json());
+      setState('idle');
+    } catch (_) {
+      setState('error');
+    }
+  };
+
+  if (data) {
+    return (
+      <div className="pt-client">
+        <p className="pt-p"><strong>{data.note}</strong></p>
+        {data.items.map((it) => (
+          <div className="pt-course" key={it.title}>
+            <div className="pt-course-head">
+              <h3 className="pt-course-title">{it.title}</h3>
+              <span className="pt-status">{it.status}</span>
+            </div>
+            <p className="pt-org">{it.price}</p>
+            <p>{it.what}</p>
+            <p><strong>Good for:</strong> {it.goodFor}</p>
+            <p className="pt-small">{it.fine}</p>
+          </div>
+        ))}
+        <h3 className="pt-course-title" style={{ marginTop: 28 }}>Questions</h3>
+        <ul className="pt-list">
+          {data.faq.map(([q, a]) => <li key={q}><strong>{q}</strong>{a}</li>)}
+        </ul>
+      </div>
+    );
+  }
+
+  return (
+    <form className="pt-gate" onSubmit={submit}>
+      <label className="pt-gate-label" htmlFor="pt-pass">Prices and details for clients</label>
+      <div className="pt-gate-row">
+        <input
+          id="pt-pass"
+          type="password"
+          autoComplete="current-password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => { setPassword(e.target.value); if (state !== 'loading') setState('idle'); }}
+        />
+        <button type="submit" className="pt-cta" disabled={state === 'loading'}>
+          {state === 'loading' ? '…' : 'Open'}
+        </button>
+      </div>
+      {state === 'wrong' && <p className="pt-gate-msg">That password isn’t right.</p>}
+      {state === 'error' && <p className="pt-gate-msg">Something went wrong. Please try again later.</p>}
+      <p className="pt-small">No password? <a href="mailto:inbox@wilfredocasas.com?subject=Pet%20services">Write to me</a> and I’ll send it.</p>
+    </form>
+  );
+}
 
 const plural = (kind, n) => {
   if (n === 1) return `1 ${kind}`;
@@ -295,6 +365,26 @@ function PetSitting() {
         .pt-meta { font-size: 12px; text-transform: uppercase; text-align: right; }
         .pt-pack-note { margin: 8px 0 0; font-size: 12px; color: #555; }
 
+        /* Upcoming + gate */
+        .pt-upcoming { margin: 0 0 20px; padding: 0; list-style: none; }
+        .pt-upcoming li { padding: 12px 0; border-bottom: 1px solid #ccc; }
+        .pt-upcoming strong { display: block; text-transform: uppercase; font-size: 13px; letter-spacing: 0.03em; }
+        .pt-gate { border: 3px solid #000; padding: 20px 22px; }
+        .pt-gate-label { display: block; margin-bottom: 10px; font-weight: 800; text-transform: uppercase; font-size: 13px; }
+        .pt-gate-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .pt-gate-row input {
+          flex: 1 1 180px;
+          min-height: 44px;
+          padding: 0 12px;
+          border: 2px solid #000;
+          font: inherit;
+          font-size: 16px;
+          border-radius: 0;
+        }
+        .pt-gate-row .pt-cta { margin-top: 0; border: 0; cursor: pointer; font-family: inherit; }
+        .pt-gate-msg { margin: 10px 0 0; color: #b00020; font-size: 12px; }
+        .pt-client .pt-course p { margin: 0 0 8px; }
+
         /* Contact */
         .pt-contact { text-align: left; }
       `}</style>
@@ -304,15 +394,15 @@ function PetSitting() {
       <header>
         <div className="pt-hero">
           <div className="pt-hero-text">
-            <p className="pt-kicker">Pet sitting · Europe</p>
+            <p className="pt-kicker">Pet sitting · Training in progress</p>
             <h1 className="pt-title">Wilfredo&nbsp;Casas</h1>
             <p className="pt-lead">
-              I grew up in Peru surrounded by dogs, rabbits, guinea pigs, turtles and parrots. For the past two years I’ve looked after other people’s animals in their homes across Europe.
+              Thanks for stopping by. After two years of looking after dogs, cats and the occasional goat across Europe, I’m studying animal behaviour and welfare and training in dog first aid and reward-based dog training.
             </p>
             <p className="pt-lead">
-              Big dogs, puppies, seniors, anxious dogs, cats and the occasional goat. I’m now studying animal behaviour and training to become a dog trainer.
+              I have a lot of fun doing this, and I take it seriously.
             </p>
-            <a className="pt-cta" href="mailto:inbox@wilfredocasas.com?subject=Pet%20sitting">Ask about your dates</a>
+            <a className="pt-cta" href="mailto:inbox@wilfredocasas.com?subject=Pet%20sitting">Questions? Write to me</a>
           </div>
           <img className="pt-hero-img" src="/images/pets/illustration.jpg" alt="Illustration of Wilfredo with a big travel backpack" />
         </div>
@@ -324,30 +414,26 @@ function PetSitting() {
       </header>
 
       <section className="pt-section">
-        <h2 className="pt-h2">Photos</h2>
-        <div className="pt-photos">
-          {photos.map((p) => <img key={p.src} src={p.src} alt={p.alt} loading="lazy" />)}
-        </div>
+        <h2 className="pt-h2">What I’m training in</h2>
+        {courses.map((c) => (
+          <div className="pt-course" key={c.title}>
+            <div className="pt-course-head">
+              <h3 className="pt-course-title">{c.title}</h3>
+              <span className="pt-status">{c.status}</span>
+            </div>
+            <p className="pt-org">{c.org}</p>
+            <p>{c.text}</p>
+          </div>
+        ))}
       </section>
 
       <section className="pt-section">
-        <h2 className="pt-h2">What pet parents say</h2>
-        <div className="pt-reviews">
-          {reviews.map((r) => (
-            <blockquote className="pt-review" key={r.who}>
-              <p>“{r.text}”</p>
-              <footer><strong>{r.who}</strong> · {r.where} · {r.when}</footer>
-            </blockquote>
-          ))}
-        </div>
-        <p className="pt-small">From verified reviews on TrustedHousesitters.</p>
-      </section>
-
-      <section className="pt-section">
-        <h2 className="pt-h2">Experience with</h2>
-        <ul className="pt-chips">
-          {experience.map((e) => <li key={e}>{e}</li>)}
+        <h2 className="pt-h2">Coming in 2027</h2>
+        <p className="pt-p">Once I finish these courses, I’ll offer two new services alongside sitting:</p>
+        <ul className="pt-upcoming">
+          {upcoming.map(([t, d]) => <li key={t}><strong>{t}</strong>{d}</li>)}
         </ul>
+        <ClientServices />
       </section>
 
       <section className="pt-section">
@@ -366,17 +452,17 @@ function PetSitting() {
       </section>
 
       <section className="pt-section">
-        <h2 className="pt-h2">Learning</h2>
-        {courses.map((c) => (
-          <div className="pt-course" key={c.title}>
-            <div className="pt-course-head">
-              <h3 className="pt-course-title">{c.title}</h3>
-              <span className="pt-status">{c.status}</span>
-            </div>
-            <p className="pt-org">{c.org}</p>
-            <p>{c.text}</p>
-          </div>
-        ))}
+        <h2 className="pt-h2">Photos</h2>
+        <div className="pt-photos">
+          {photos.map((p) => <img key={p.src} src={p.src} alt={p.alt} loading="lazy" />)}
+        </div>
+      </section>
+
+      <section className="pt-section">
+        <h2 className="pt-h2">Experience with</h2>
+        <ul className="pt-chips">
+          {experience.map((e) => <li key={e}>{e}</li>)}
+        </ul>
       </section>
 
       <section className="pt-section">
@@ -392,6 +478,19 @@ function PetSitting() {
             {pack.note && <p className="pt-pack-note">{pack.note}</p>}
           </div>
         ))}
+      </section>
+
+      <section className="pt-section">
+        <h2 className="pt-h2">What pet parents say</h2>
+        <div className="pt-reviews">
+          {reviews.map((r) => (
+            <blockquote className="pt-review" key={r.who}>
+              <p>“{r.text}”</p>
+              <footer><strong>{r.who}</strong> · {r.where} · {r.when}</footer>
+            </blockquote>
+          ))}
+        </div>
+        <p className="pt-small">From verified reviews on TrustedHousesitters.</p>
       </section>
 
       <section className="pt-section pt-contact">
