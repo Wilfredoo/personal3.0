@@ -199,6 +199,17 @@ export const PT_CSS = `
         .pt-meta { font-size: 12px; text-transform: uppercase; text-align: right; }
         .pt-pack-note { margin: 8px 0 0; font-size: 12px; color: #555; }
 
+        .pt-reading {
+          display: flex;
+          gap: 6px 16px;
+          flex-wrap: wrap;
+          margin-top: 20px;
+          padding: 14px 16px;
+          background: #e2d0ac;
+          border: 2px solid #000;
+        }
+        .pt-reading-k { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; flex: 0 0 100%; }
+
         /* Upcoming */
         .pt-upcoming { margin: 0 0 20px; padding: 0; list-style: none; }
         .pt-upcoming li {

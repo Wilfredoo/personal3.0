@@ -172,6 +172,10 @@ function PetSitting() {
             <p>{c.text}</p>
           </div>
         ))}
+        <div className="pt-reading">
+          <span className="pt-reading-k">Currently reading</span>
+          <span><strong>The Other End of the Leash</strong> by Patricia B. McConnell, a behaviourist’s look at why we act the way we do around dogs, and how dogs read us.</span>
+        </div>
       </section>
 
       <section className="pt-section">
