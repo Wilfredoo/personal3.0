@@ -1,5 +1,5 @@
-import React, { Suspense, lazy, useState } from 'react';
-import { packs, dogCount, catCount, intro as dogsIntro } from './dogsData';
+import React, { Suspense, lazy } from 'react';
+import { dogCount, catCount, intro as dogsIntro } from './dogsData';
 import { PT_CSS } from './petSittingStyles';
 
 const photos = [
@@ -71,59 +71,10 @@ const upcoming = [
   ['manners', 'Manners practice', 'Gentle, reward-based lead walking and recall practice with your dog.'],
 ];
 
-const plural = (kind, n) => {
-  if (n === 1) return `1 ${kind}`;
-  return `${n} ${kind === 'gerbil' ? 'gerbils' : `${kind}s`}`;
-};
-
-function AnimalRow({ a }) {
-  if (a.name) {
-    return (
-      <div className="pt-row">
-        <span className="pt-name">{a.name}</span>
-        <span className="pt-meta">
-          {a.breed || a.kind}{a.age ? ` / ${a.age}yr` : ''}
-        </span>
-      </div>
-    );
-  }
-  return (
-    <div className="pt-row">
-      <span className="pt-name pt-name--count">{a.label || plural(a.kind, a.count || 1)}</span>
-    </div>
-  );
-}
-
 // Loaded only on this page, so the map data doesn't weigh down the rest of the site.
 const SitMap = lazy(() => import('./SitMap'));
 
 const featured = { src: '/images/pets/forest.jpg', alt: 'Wilfredo holding a light-coloured dog in a snowy forest' };
-
-const PREVIEW = 3; // sits shown before "Show all"
-
-function Animals() {
-  const [open, setOpen] = useState(false);
-  const shown = open ? packs : packs.slice(0, PREVIEW);
-  return (
-    <>
-      {shown.map((pack, i) => (
-        <div className="pt-pack" key={i}>
-          <p className="pt-pack-place">
-            <span>{pack.place}</span>
-            {pack.year && <span>{pack.year}</span>}
-          </p>
-          {pack.animals.map((a, j) => <AnimalRow a={a} key={j} />)}
-          {pack.note && <p className="pt-pack-note">{pack.note}</p>}
-        </div>
-      ))}
-      {packs.length > PREVIEW && (
-        <button type="button" className="pt-toggle" onClick={() => setOpen(!open)}>
-          {open ? 'Show less ↑' : `Show all ${packs.length} sits ↓`}
-        </button>
-      )}
-    </>
-  );
-}
 
 function PetSitting() {
   return (
@@ -212,16 +163,11 @@ function PetSitting() {
       </section>
 
       <section className="pt-section">
-        <h2 className="pt-h2">Where I’ve sat</h2>
+        <h2 className="pt-h2">Dogs and cats I’ve cared for</h2>
+        <p className="pt-p">{dogsIntro}</p>
         <Suspense fallback={<div className="sitmap" style={{ aspectRatio: '800 / 640' }} />}>
           <SitMap />
         </Suspense>
-      </section>
-
-      <section className="pt-section">
-        <h2 className="pt-h2">Dogs and cats I’ve cared for</h2>
-        <p className="pt-p">{dogsIntro}</p>
-        <Animals />
       </section>
 
       <section className="pt-section">

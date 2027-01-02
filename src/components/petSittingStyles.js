@@ -233,34 +233,16 @@ export const PT_CSS = `
         .pt-more:hover { background: #000; color: #fff !important; }
         @media (max-width: 520px) { .pt-upcoming li { flex-direction: column; align-items: flex-start; } }
 
-        .pt-toggle {
-          margin-top: 18px;
-          width: 100%;
-          min-height: 46px;
-          background: #fff;
-          border: 2px solid #000;
-          font: inherit;
-          font-size: 12px;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          cursor: pointer;
-          color: #000;
-        }
-        .pt-toggle:hover { background: #000; color: #fff; }
 
         /* Map */
         .sitmap { margin: 0; border: 3px solid #000; }
         .sitmap svg { display: block; width: 100%; height: auto; }
         .sitmap-pt { cursor: pointer; outline: none; }
-        .sitmap-cap {
-          border-top: 2px solid #000;
-          padding: 10px 14px;
-          font-size: 12px;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-          min-height: 20px;
-        }
+        .sitmap-info { border-top: 2px solid #000; padding: 14px 16px; }
+        .sitmap-hint { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .sitmap-pack { margin-top: 10px; }
+        .sitmap-year { margin: 6px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #555; }
+        .sitmap-pt:focus-visible { outline: 2px solid #000; }
 
         /* Contact form */
         .pt-form { display: grid; gap: 16px; max-width: 560px; }

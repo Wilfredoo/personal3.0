@@ -61,14 +61,21 @@ export const packs = [
     { name: 'Tomomi', kind: 'dog' } ] },
 ];
 
-// One map marker per place, with how many sits happened there.
+// One map marker per place, holding every sit there (newest first). The icon
+// is a dog or a cat, whichever I looked after more of there.
 export const places = Object.values(packs.reduce((acc, p) => {
   if (!p.at) return acc;
   const key = p.at.join(',');
-  acc[key] = acc[key] || { name: p.place, at: p.at, sits: 0 };
-  acc[key].sits += p.sits || 1;
+  acc[key] = acc[key] || { name: p.place, at: p.at, sits: 0, packs: [], dogs: 0, cats: 0 };
+  const place = acc[key];
+  place.sits += p.sits || 1;
+  place.packs.push(p);
+  p.animals.forEach((an) => {
+    if (an.kind === 'dog') place.dogs += an.count || 1;
+    if (an.kind === 'cat') place.cats += an.count || 1;
+  });
   return acc;
-}, {}));
+}, {})).map((pl) => ({ ...pl, icon: pl.cats > pl.dogs ? 'cat' : 'dog' }));
 
 const countOf = (kind) => packs.reduce((n, p) => n + p.animals
   .filter((a) => a.kind === kind && !a.label)
