@@ -39,7 +39,7 @@ import {
 } from './Styles';
 
 const CORRECT_PASSWORD = 'healing2026';
-const LAST_UPDATED = 'January 1, 2027';
+const LAST_UPDATED = 'January 2, 2027';
 const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;600&display=swap';
 
 const openTo = [
@@ -117,15 +117,17 @@ export default function HealingIsForgetting() {
         </Figure>
 
         <Synopsis>
-          Sophie works as a Recordkeeper at <em>Healing is Forgetting</em> — the leading Neuro Emotional
-          Editing company in Germany, whose name has become both a brand and a new paradigm: that erasing
-          painful memories of the past is a form of care. Her job is to archive people’s memories before
-          they permanently forget. A new law ends the archive requirement and makes her job obsolete
-          overnight. The same week, Eric ships out to Taiwan on a mission she can’t support. His birthday
-          party becomes their last night together: a room full of ropes, friends, laughter, discussion —
-          and then a split. Two versions of the same scene run in parallel. In one, an argument surfaces
-          everything they never said — a bitter end that she chooses to forget. In the other, a warm,
-          sensual, and unhurried night together — a beautiful moment that she chooses to remember.
+          Sophie works in Documentation, informally known as Recordkeeping, at <em>Healing is Forgetting</em>,
+          the leading Neuro-Emotional Editing company in the EU. Its name has become not just a popular brand
+          but a new paradigm: that erasing painful memories is a form of care. Her job is to archive people's
+          memories before they permanently forget. A new law ends the archive requirement and makes her job
+          obsolete. Her boyfriend Eric is about to leave on a risky mission, serving ideals and an industry she
+          is conflicted about. His birthday and goodbye party may be their last night together: a room full of
+          ropes, friends, laughter, discussion, and then a reality split, as two versions of the same night run
+          in parallel. In one, a warm, sensual, unhurried night ends with Eric leaving the next morning, as
+          planned. In the other, an argument surfaces things they had never said to each other, and Eric
+          decides to stay. One is a real, painful memory, and it is deleted. The other is improved, wished for
+          and kept.
         </Synopsis>
 
         <Status>
