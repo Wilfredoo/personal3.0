@@ -19,6 +19,9 @@ const muted = '#6b655d'; // 5.8:1 on white, 5.3:1 on the script box
 const accent = '#8a6a2e';
 const rule = '#ddd6cb';
 const paper = '#ffffff';
+const teal = '#1f5d5a';      // primary colour for actions, 7.4:1 on white
+const tealDark = '#174644';
+const tealTint = '#eaf3f1';  // script box background
 
 /* ─── Page shell ─────────────────────────────────────────── */
 
@@ -141,15 +144,7 @@ export const SketchButton = styled.button`
 export const Sketch = styled.img`
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 1;
-  object-fit: cover;
-  object-position: center 45%;
-
-  /* Full, uncropped sketch on phones */
-  @media (max-width: 640px) {
-    aspect-ratio: auto;
-    height: auto;
-  }
+  height: auto; /* original aspect ratio, uncropped */
 `;
 
 export const Caption = styled.figcaption`
@@ -204,13 +199,13 @@ export const LookingFor = styled.p`
   color: ${body};
   margin: 1rem 0 0;
   padding: 0.75rem 1rem;
-  background: #f6f4ef;
-  border-left: 3px solid ${accent};
+  background: ${tealTint};
+  border-left: 3px solid ${teal};
   border-radius: 0 3px 3px 0;
 
   strong {
     font-weight: 600;
-    color: ${accent};
+    color: ${teal};
   }
 `;
 
@@ -275,7 +270,7 @@ export const WorkItem = styled.li`
     border-bottom: 1px solid ${rule};
   }
 
-  a:hover { color: ${accent}; border-color: ${accent}; }
+  a:hover { color: ${teal}; border-color: ${teal}; }
 `;
 
 export const Label = styled.h2`
@@ -308,7 +303,7 @@ export const ContactEmail = styled.a`
   color: ${muted};
   text-decoration: none;
 
-  &:hover { color: ${accent}; }
+  &:hover { color: ${teal}; }
 `;
 
 /* ─── Script download ────────────────────────────────────── */
@@ -317,7 +312,7 @@ export const ScriptBox = styled.section`
   margin-top: 2rem;
   scroll-margin-top: 1.5rem;
   padding: 1.6rem;
-  background: #f6f6f5;
+  background: ${tealTint};
   border-radius: 4px;
 
   @media (max-width: 640px) {
@@ -346,7 +341,7 @@ export const Updated = styled.span`
 
 export const JumpLink = styled.a`
   font-weight: 600;
-  color: ${accent};
+  color: ${teal};
   text-decoration: none;
 
   &:hover { color: ${ink}; }
@@ -381,11 +376,27 @@ const buttonBase = `
 export const SecondaryButton = styled.button`
   ${buttonBase}
   border: none;
-  background: transparent;
-  color: ${ink};
-  box-shadow: inset 0 0 0 1px ${ink};
+  background: ${paper};
+  color: ${teal};
+  box-shadow: inset 0 0 0 1.5px ${teal};
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
 
-  &:hover, &[aria-expanded='true'] { background: ${ink}; color: ${paper}; }
+  &:hover, &[aria-expanded='true'] { background: ${teal}; color: ${paper}; }
+`;
+
+export const ButtonText = styled.span`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+`;
+
+export const ButtonHint = styled.span`
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 0.8;
+  margin-top: 0.1rem;
 `;
 
 export const FullPanel = styled.div`
@@ -407,12 +418,12 @@ export const OptionButton = styled.button`
   font-weight: 600;
   padding: 0.45rem 0.9rem;
   border-radius: 999px;
-  border: 1px solid ${({ $active }) => ($active ? ink : rule)};
-  background: ${({ $active }) => ($active ? ink : paper)};
+  border: 1px solid ${({ $active }) => ($active ? teal : rule)};
+  background: ${({ $active }) => ($active ? teal : paper)};
   color: ${({ $active }) => ($active ? paper : body)};
   cursor: pointer;
 
-  &:hover { border-color: ${ink}; }
+  &:hover { border-color: ${teal}; }
 `;
 
 export const RequestForm = styled.form`
@@ -443,7 +454,7 @@ const fieldBase = `
   background: ${paper};
   color: ${ink};
 
-  &:focus { outline: none; border-color: ${accent}; }
+  &:focus { outline: none; border-color: ${teal}; }
 `;
 
 export const TextArea = styled.textarea`
@@ -501,7 +512,7 @@ export const PasswordInput = styled.input`
 
   &:focus {
     outline: none;
-    border-color: ${accent};
+    border-color: ${teal};
   }
 `;
 
@@ -520,10 +531,10 @@ export const ToggleButton = styled.button`
 
 export const SampleButton = styled.a`
   ${buttonBase}
-  background: ${ink};
+  background: ${teal};
   color: ${paper};
 
-  &:hover { background: ${accent}; }
+  &:hover { background: ${tealDark}; }
 `;
 
 export const DownloadButton = styled.button`
@@ -537,13 +548,12 @@ export const DownloadButton = styled.button`
   padding: 0.5rem 0.9rem;
   border: none;
   border-radius: 3px;
-  background: transparent;
-  color: ${body};
-  box-shadow: inset 0 0 0 1px ${rule};
+  background: ${teal};
+  color: ${paper};
   cursor: pointer;
   white-space: nowrap;
 
-  &:hover { box-shadow: inset 0 0 0 1px ${ink}; color: ${ink}; }
+  &:hover { background: ${tealDark}; }
   &:disabled { opacity: 0.6; cursor: wait; }
 `;
 
