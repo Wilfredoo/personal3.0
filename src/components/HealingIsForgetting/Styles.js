@@ -315,19 +315,54 @@ export const ToggleButton = styled.button`
   display: flex;
 `;
 
-export const SampleLink = styled.a`
-  display: inline-flex;
+export const SampleButton = styled.a`
+  display: flex;
   align-items: center;
-  gap: 0.45rem;
-  margin-top: 1rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: ${accent};
+  gap: 0.9rem;
+  margin: 1rem 0 1.8rem;
+  padding: 1rem 1.3rem;
+  border-radius: 4px;
+  background: ${accent};
+  color: #fff;
   text-decoration: none;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 1px;
+  box-shadow: 0 6px 18px rgba(138, 106, 46, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 
-  &:hover { color: ${ink}; }
+  svg { flex-shrink: 0; }
+
+  &:hover {
+    background: ${ink};
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(29, 27, 24, 0.25);
+  }
+`;
+
+export const SampleText = styled.span`
+  display: flex;
+  flex-direction: column;
+  font-family: ${serif};
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+`;
+
+export const SampleHint = styled.span`
+  font-family: ${sans};
+  font-size: 0.82rem;
+  font-weight: 400;
+  opacity: 0.85;
+  margin-top: 0.25rem;
+`;
+
+export const FullScriptLabel = styled.p`
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: ${muted};
+  margin: 0 0 0.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid ${rule};
 `;
 
 export const DownloadButton = styled.button`
@@ -341,11 +376,12 @@ export const DownloadButton = styled.button`
   padding: 0.7rem 1.2rem;
   border: none;
   border-radius: 3px;
-  background: ${ink};
-  color: ${paper};
+  background: transparent;
+  color: ${ink};
+  box-shadow: inset 0 0 0 1px ${ink};
   cursor: pointer;
 
-  &:hover { background: ${accent}; }
+  &:hover { background: ${ink}; color: ${paper}; }
   &:disabled { opacity: 0.6; cursor: wait; }
 `;
 
