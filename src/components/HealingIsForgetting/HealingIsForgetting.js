@@ -33,7 +33,10 @@ import {
   PasswordInput,
   ToggleButton,
   DownloadButton,
-  SampleLink,
+  SampleButton,
+  SampleText,
+  SampleHint,
+  FullScriptLabel,
   ErrorMessage,
   Copyright
 } from './Styles';
@@ -154,6 +157,18 @@ export default function HealingIsForgetting() {
         <ScriptBox>
           <ScriptTitle>Read the script</ScriptTitle>
           <ScriptVersion>Current version: {scriptVersion.version} — {scriptVersion.date}</ScriptVersion>
+          <SampleButton
+            href="/Healing_is_forgetting_v6_sample.pdf"
+            download="Healing_is_forgetting_v6_sample.pdf"
+          >
+            <Download size={20} />
+            <SampleText>
+              Download the first pages
+              <SampleHint>Title page + first 3 pages · no password needed</SampleHint>
+            </SampleText>
+          </SampleButton>
+
+          <FullScriptLabel>Full script</FullScriptLabel>
           <ScriptNote>
             The script is password-protected. Email{' '}
             <a href="mailto:inbox@wilfredocasas.com">inbox@wilfredocasas.com</a> to request access.
@@ -179,17 +194,10 @@ export default function HealingIsForgetting() {
             </PasswordWrapper>
             <DownloadButton type="submit" disabled={isDownloading}>
               <Download size={16} />
-              {isDownloading ? 'Preparing…' : 'Download script'}
+              {isDownloading ? 'Preparing…' : 'Download full script'}
             </DownloadButton>
           </ScriptForm>
           {error && <ErrorMessage>{error}</ErrorMessage>}
-          <SampleLink
-            href="/Healing_is_forgetting_v6_sample.pdf"
-            download="Healing_is_forgetting_v6_sample.pdf"
-          >
-            <Download size={15} />
-            Download a sample — title page + first 3 pages, no password needed
-          </SampleLink>
         </ScriptBox>
 
         <Copyright>© 2026 Wilfredo Casas. All rights reserved.</Copyright>
