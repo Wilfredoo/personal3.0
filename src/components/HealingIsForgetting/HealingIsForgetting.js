@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Eye, EyeOff, Download, Mail } from 'lucide-react';
+import { Eye, EyeOff, Download, Mail, X } from 'lucide-react';
 import sketch from '../../assets/images/healing_sketch_maja_ola.jpg';
 import scriptVersion from './scriptVersion';
 import pageMeta from './pageMeta.json';
@@ -15,6 +15,12 @@ import {
   MetaLabel,
   MetaValue,
   Updated,
+  JumpLink,
+  SketchButton,
+  Lightbox,
+  LightboxImage,
+  LightboxClose,
+  ContactRole,
   Figure,
   Sketch,
   Caption,
@@ -51,7 +57,7 @@ import {
 
 const CORRECT_PASSWORD = 'healing2026';
 const LAST_UPDATED = 'January 2, 2027';
-const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;600&display=swap';
+const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;600&display=swap';
 
 const REQUEST_MAILTO = `mailto:inbox@wilfredocasas.com?subject=${encodeURIComponent('Script request - Healing is Forgetting')}`;
 const FOREWARNED_URL = 'https://www.youtube.com/watch?v=l9mCOTcxluI';
@@ -67,6 +73,7 @@ export default function HealingIsForgetting() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showPasswordForm, setShowPasswordForm] = useState(false);
+  const [isSketchOpen, setIsSketchOpen] = useState(false);
   const [error, setError] = useState('');
   const [isDownloading, setIsDownloading] = useState(false);
 
@@ -84,6 +91,14 @@ export default function HealingIsForgetting() {
 
     return () => { document.body.style.backgroundColor = prev; };
   }, []);
+
+  // Close the enlarged sketch with Escape
+  useEffect(() => {
+    if (!isSketchOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setIsSketchOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isSketchOpen]);
 
   const handleDownload = async (e) => {
     e.preventDefault();
@@ -123,12 +138,17 @@ export default function HealingIsForgetting() {
             <MetaRow><MetaLabel>Runtime</MetaLabel><MetaValue>approx. 15 min</MetaValue></MetaRow>
             <MetaRow><MetaLabel>Format</MetaLabel><MetaValue>Sci-fi drama, set in the late 2030s</MetaValue></MetaRow>
             <MetaRow><MetaLabel>Language</MetaLabel><MetaValue>German / English</MetaValue></MetaRow>
-            <Updated>Last updated: {LAST_UPDATED}</Updated>
+            <Updated>
+              Last updated: {LAST_UPDATED}
+              <JumpLink href="#script">Read the script ↓</JumpLink>
+            </Updated>
           </Meta>
         </Header>
 
         <Figure>
-          <Sketch src={sketch} alt="Pencil sketch of U-Bahn commuters wearing visors, with Sophie knitting in the middle" />
+          <SketchButton type="button" onClick={() => setIsSketchOpen(true)} aria-label="Enlarge sketch">
+            <Sketch src={sketch} alt="Pencil sketch of U-Bahn commuters wearing visors, with Sophie knitting in the middle" />
+          </SketchButton>
           <Caption>Sketch by Maja Ola</Caption>
         </Figure>
 
@@ -143,7 +163,11 @@ export default function HealingIsForgetting() {
           the leading Neuro-Emotional Editing company in the EU. Its name has become not just a popular brand
           but a new paradigm: that erasing painful memories is a form of care. Her job is to archive people's
           memories before they permanently forget. A new law ends the archive requirement and makes her job
-          obsolete. Her boyfriend Eric is about to leave on a risky mission, serving ideals and an industry she
+          obsolete.
+        </Synopsis>
+
+        <Synopsis>
+          Her boyfriend Eric is about to leave on a risky mission, serving ideals and an industry she
           is conflicted about. His birthday and goodbye party may be their last night together: a room full of
           ropes, friends, laughter, discussion, and then a reality split, as two versions of the same night run
           in parallel. In one, a warm, sensual, unhurried night ends with Eric leaving the next morning, as
@@ -158,8 +182,8 @@ export default function HealingIsForgetting() {
             Draft {scriptVersion.version}, {scriptVersion.date}
           </StatusItem>
           <StatusItem>
-            <StatusLabel>Funding applied</StatusLabel>
-            Kuratorium junger deutscher Film (pending)
+            <StatusLabel>Support</StatusLabel>
+            Submitted to Kuratorium junger deutscher Film
           </StatusItem>
           <StatusItem>
             <StatusLabel>Special Mention</StatusLabel>
@@ -182,10 +206,11 @@ export default function HealingIsForgetting() {
 
         <Contact>
           <ContactName>Wilfredo Casas</ContactName>
+          <ContactRole>Writer / Director</ContactRole>
           <ContactEmail href="mailto:inbox@wilfredocasas.com">inbox@wilfredocasas.com</ContactEmail>
         </Contact>
 
-        <ScriptBox>
+        <ScriptBox id="script">
           <ScriptTitle>Read the script</ScriptTitle>
           <ScriptVersion>Current version: {scriptVersion.version} — {scriptVersion.date}</ScriptVersion>
           <ScriptActions>
@@ -244,6 +269,15 @@ export default function HealingIsForgetting() {
 
         <Copyright>© {new Date().getFullYear()} Wilfredo Casas. All rights reserved.</Copyright>
       </Sheet>
+
+      {isSketchOpen && (
+        <Lightbox role="dialog" aria-modal="true" aria-label="Sketch by Maja Ola" onClick={() => setIsSketchOpen(false)}>
+          <LightboxClose type="button" onClick={() => setIsSketchOpen(false)} aria-label="Close" autoFocus>
+            <X size={22} />
+          </LightboxClose>
+          <LightboxImage src={sketch} alt="Pencil sketch of U-Bahn commuters wearing visors, with Sophie knitting in the middle" />
+        </Lightbox>
+      )}
     </Page>
   );
 }
