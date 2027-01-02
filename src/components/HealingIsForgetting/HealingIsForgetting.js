@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Eye, EyeOff, Download, FileText, Send, X } from 'lucide-react';
+import { Eye, EyeOff, Download, Send, X } from 'lucide-react';
 import sketch from '../../assets/images/healing_sketch_maja_ola.jpg';
 import pageMeta from './pageMeta.json';
 import {
@@ -38,6 +38,8 @@ import {
   ScriptActions,
   SampleButton,
   SecondaryButton,
+  ButtonText,
+  ButtonHint,
   FullPanel,
   OptionRow,
   OptionButton,
@@ -62,20 +64,20 @@ const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:i
 
 const FOREWARNED_URL = 'https://www.youtube.com/watch?v=l9mCOTcxluI';
 
-// In year order
+// Most recent first
 const previousWork = [
-  { title: 'Forewarned', year: '2023', runtime: '7 min', url: FOREWARNED_URL, note: 'Special Mention, INTERFILM Berlin 2023' },
-  { title: 'A perspective', year: '2025', url: 'https://www.youtube.com/watch?v=jf90w996Jq8' },
+  { title: 'The Last Day in the Life of the Man Who Died', year: '2026', url: 'https://www.youtube.com/watch?v=KeXW96sXbbI' },
   { title: 'Anoche', year: '2026', url: 'https://www.youtube.com/watch?v=BjrMTEY5gMs' },
-  { title: 'The Last Day in the Life of the Man Who Died', year: '2026', url: 'https://www.youtube.com/watch?v=KeXW96sXbbI' }
+  { title: 'A perspective', year: '2025', url: 'https://www.youtube.com/watch?v=jf90w996Jq8' },
+  { title: 'Forewarned', year: '2023', runtime: '7 min', url: FOREWARNED_URL, note: 'Special Mention, INTERFILM Berlin 2023' }
 ];
 
 const applications = [
-  { program: 'Kuratorium junger deutscher Film, Talentfilmförderung Kurzfilm', year: '2026', result: 'Not selected (committee session 1–2 Dec)' },
-  { program: 'Wolfgang Kohlhaase Scholarship (Lupa Film)', year: '2026', result: 'Not selected, from 100+ applications' }
+  { program: 'Kuratorium junger deutscher Film', year: '2026', result: 'not selected' },
+  { program: 'Wolfgang Kohlhaase Scholarship', year: '2026', result: 'not selected' }
 ];
 
-const REQUEST_TEMPLATE = 'I want to read more. Please send me the script. My name is _____ and I am a _____.';
+const REQUEST_TEMPLATE = 'I want to read the entire script. Please send me the password. My name is _____ and I am a _____.';
 
 export default function HealingIsForgetting() {
   const [password, setPassword] = useState('');
@@ -247,7 +249,7 @@ export default function HealingIsForgetting() {
               download="Healing_is_forgetting_v6_sample.pdf"
             >
               <Download size={18} />
-              Download script sample
+              First 3 pages
             </SampleButton>
             <SecondaryButton
               type="button"
@@ -255,8 +257,11 @@ export default function HealingIsForgetting() {
               aria-expanded={isFullOpen}
               aria-controls="full-script-options"
             >
-              <FileText size={18} />
-              Full script
+              <Download size={18} />
+              <ButtonText>
+                Full script
+                <ButtonHint>Requires a password</ButtonHint>
+              </ButtonText>
             </SecondaryButton>
           </ScriptActions>
 
@@ -267,7 +272,7 @@ export default function HealingIsForgetting() {
                   I have a password
                 </OptionButton>
                 <OptionButton type="button" $active={fullMode === 'request'} aria-pressed={fullMode === 'request'} onClick={() => setFullMode('request')}>
-                  Request the script
+                  Request the password
                 </OptionButton>
               </OptionRow>
 
