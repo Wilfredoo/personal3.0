@@ -706,7 +706,7 @@ function PetSitterChecklist() {
       `}</style>
 
       {/* ---------- BUILDER (screen only) ---------- */}
-      <a href="/" className="card-back no-print">← Back</a>
+      <a href="/petsitting" className="card-back no-print">← Back</a>
 
       <p className="card-instruction no-print">
         Dear pet owner, please fill this in. It creates an Emergency Card (one copy stays at your home, one I carry with me) and a Care Checklist that I’ll fill in while you show me around. Print them if you can, otherwise I’ll print them myself. Thanks!
